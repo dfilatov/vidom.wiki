@@ -6,8 +6,9 @@ The callback which will be invoked when a component should be rendered.
 * @param {Object} `attrs` the attributes passed to the corresponding virtual node
 * @param {Array} `children` the children passed to the corresponding virtual node 
 
-### onMount()
+### onMount(`attrs`)
 The callback which will be invoked when a component is mounted to the DOM.
+* @param {Object} `attrs` the attributes passed to the corresponding virtual node
 
 ### onAttrsReceive(`newAttrs`, `prevAttrs`)
 The callback which will be invoked when a component is received new attributes.
