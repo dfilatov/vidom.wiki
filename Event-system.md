@@ -1,0 +1,28 @@
+Supported DOM events:
+* onMouseOver
+* onMouseMove
+* onMouseOut
+* onMouseDown
+* onMouseUp
+* onClick
+* onDblClick
+* onKeyDown
+* onKeyPress
+* onKeyUp
+* onChange
+* onInput
+* onSubmit
+* onFocus
+* onBlur
+* onScroll
+* onLoad
+* onUnload
+
+The event handlers will get instances of `SyntheticEvent` with the following properties and methods:
+* `String` type
+* `EventTarget` target
+* `Event` nativeEvent
+* `void` stopPropagation()
+* `Boolean` isPropagationStopped()
+* `void` preventDefault()
+* `Boolean` isDefaultPrevented()
