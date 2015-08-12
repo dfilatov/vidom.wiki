@@ -13,7 +13,7 @@ VNode onRender(
 )
 ```
 
-The callback which will be invoked when a component should be rendered. It's an essential part of component lifecycle. It should return based on `attrs`, `children` and possible internal state of a component. This method is supposed to be pure, it should have no side effects.
+The callback which will be invoked when a component should be rendered. It's an essential part of the component lifecycle. It should return a single child node based on `attrs`, `children` and possible internal state of a component. This child node can be either a `TagNode` or another `ComponentNode` with a component that you've defined. This method is supposed to be pure, it should have no side effects. It's allowed to return `null` value, in this case `<noscript/>` tag will be rendered.
 
 ### onMount
 ```
