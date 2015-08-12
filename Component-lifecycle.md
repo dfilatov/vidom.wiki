@@ -1,22 +1,48 @@
-### onInit()
-The callback which will be invoked after a component is created. It's a good place to create initial state for stateful components.
+### onInit
+```
+void onInit()
+```
 
-### onRender(`attrs`, `children`)
-The callback which will be invoked when a component should be rendered.
-* @param {Object} `attrs` the attributes passed to the corresponding virtual node
-* @param {Array} `children` the children passed to the corresponding virtual node 
+The callback which will be invoked after a component has been created. It's a good place to create initial state for the stateful components.
 
-### onMount(`attrs`)
-The callback which will be invoked when a component is mounted to the DOM.
-* @param {Object} `attrs` the attributes passed to the corresponding virtual node
+### onRender
+```
+VNode onRender(
+    Object attrs,
+    Array children
+)
+```
 
-### onAttrsReceive(`newAttrs`, `prevAttrs`)
-The callback which will be invoked when a component is received new attributes.
-* @param {Object} `newAttrs`
-* @param {Object} `prevAttrs`
+The callback which will be invoked when a component should be rendered. It's an essential part of component lifecycle. It should return based on `attrs`, `children` and possible internal state of a component. This method is supposed to be pure, it should have no side effects.
 
-### onUpdate()
+### onMount
+```
+void onMount(
+    Object attrs
+)
+```
+The callback which will be invoked after a component has been mounted to the DOM.
+
+### onAttrsReceive
+```
+void onAttrsReceive(
+    Object newAttrs,
+    Object prevAttrs
+)
+```
+
+### onUpdate
+```
+void onUpdate(
+    Object attrs
+)
+```
+
 The callback which will be invoked after a component has updated its DOM.
 
-### onUnmount()
+### onUnmount
+```
+void onUnmount()
+```
+
 The callback which will be invoked before a component is unmounted from the DOM.
