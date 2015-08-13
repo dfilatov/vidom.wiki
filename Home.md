@@ -3,6 +3,6 @@
   * [[TagNode API]]
   * [[ComponentNode API]]
   * [[Events API]]
-  * [[Components lifecycle]]
+  * [[Component lifecycle]]
   * [[Isomorphism]]
   * [[FAQ]]
