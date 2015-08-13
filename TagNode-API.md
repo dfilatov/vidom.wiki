@@ -55,9 +55,29 @@ TagNode children(
 
 Sets `children` to a node.
 
+```js
+// multiple children
+vidom.createNode('div').children([
+    vidom.createNode('div').key('header'),
+    vidom.createNode('div').key('footer')
+]);
+
+// single child
+vidom.createNode('div').children(vidom.createNode('span'));
+
+// text child
+vidom.createNode('div').children('some text');
+```
+
 ### html
 ```
 TagNode html(
     String html
 )
+```
+
+Sets arbitratry `html` as an inner html of a node. It can be useful if you need to insert html comes from another system.
+
+```js
+vidom.createNode('div').html('<div class="btn">button</div>');
 ```
