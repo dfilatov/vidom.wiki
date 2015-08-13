@@ -1,0 +1,1 @@
+With vidom you can build isomorphic applications. You're able to render on server and then reuse it on client using the same code.
