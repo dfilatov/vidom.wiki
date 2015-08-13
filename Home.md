@@ -4,5 +4,6 @@
   * [[ComponentNode API]]
   * [[Events API]]
   * [[Component lifecycle]]
+  * [[Component methods]]
   * [[Isomorphism]]
   * [[FAQ]]
