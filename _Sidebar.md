@@ -1,7 +1,0 @@
-* [[Getting started]]
-* [[Top-level API]]
-* [[TagNode API]]
-* [[Event system]]
-* [[Component lifecycle]]
-* [[Isomorphism]]
-* [[FAQ]]
