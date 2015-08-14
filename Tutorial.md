@@ -52,7 +52,7 @@ const UserListItem = createComponent({
     onRender({ user : { id, login }, onRemove }) {
         return createNode('li').children([
             createNode('span')
-                .key('item')
+                .key('login')
                 .children(login),
             createNode('button')
                 .key('remove')
