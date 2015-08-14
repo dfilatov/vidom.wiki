@@ -1,4 +1,4 @@
-Let's create simple application which represents a sorted list of users with ability to add and remove users from it.
+Let's create a simple application which represents a sorted list of users with ability to add and remove users from it.
 
 First of all, we need to import required methods from vidom module.
 ```js
