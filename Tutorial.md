@@ -4,6 +4,7 @@ First of all, we need to import required methods from vidom module.
 ```js
 import { createNode, createComponent, mountToDom } from 'vidom';
 ```
+Then figure out how to decompose our application to components:
   * App
   * NewItem
   * UserList
