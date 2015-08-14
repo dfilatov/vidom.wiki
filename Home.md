@@ -1,4 +1,4 @@
-  * [[Quick example]]
+  * [[Tutorial]]
   * [[Top-level API]]
   * [[TagNode API]]
   * [[ComponentNode API]]
