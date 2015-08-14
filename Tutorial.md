@@ -4,6 +4,10 @@ First of all, we need to import required methods from vidom module.
 ```js
 import { createNode, createComponent, mountToDom } from 'vidom';
 ```
+  * App
+  * NewItem
+  * UserList
+  * UserListItem
 
 Full source of example:
 ```js
