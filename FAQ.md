@@ -1,6 +1,7 @@
   * [How to deal with the component state?](#how-to-deal-with-the-component-state)
   * [How to set the value of `<textarea>`?](#how-to-set-the-value-of-textarea)
   * [How to set the value of `<select>`?](#how-to-set-the-value-of-select)
+  * [How to deal with the multiple `<select>`?](#how-to-deal-with-the-multiple-select)
   * [How to set arbitrary html coming from another system?](#how-to-set-arbitrary-html-coming-from-another-system)
 
 ### How to deal with the component state?
