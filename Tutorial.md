@@ -2,13 +2,17 @@ Let's create a simple application which represents a sorted list of users with a
 
 First of all, we need to import required methods from vidom module.
 ```js
-import { createNode, createComponent, mountToDom } from 'vidom';
+import { createNode, Component, mountToDom } from 'vidom';
 ```
-Then figure out how to decompose our application to components:
-  * App
-  * NewItem
-  * UserList
-  * UserListItem
+Then figure out how to decompose our application to the components. We will use following structure:
+```
+App
+|-- UserList
+|   `-- User
+`-- NewUser
+```
+
+Our top component `App` will be responsible for keeping state of our application: a list of users represented by a regular array. In turn each user is a plain object with `id` and `login` fields.
 
 Full source of example:
 ```js
