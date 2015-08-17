@@ -53,6 +53,13 @@ class App extends Component {
     }
 }
 ```
+In `onAddUser` we are using `generateId()` function so let's define it:
+```js
+let counter = 0;
+function generateId() {
+    return counter++;
+}
+```
 
 Full source of example:
 ```js
