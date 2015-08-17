@@ -26,7 +26,7 @@ void mountToDom(
     Node domNode,
     VNode node,
     [Function cb],
-    [Function cbCtx]
+    [Object cbCtx]
 )
 ```
 
@@ -37,7 +37,7 @@ Mounts a virtual `node` to a `domNode`. A callback `cb` will be invoked with a `
 void mountToDom(
     Node domNode,
     [Function cb],
-    [Function cbCtx]
+    [Object cbCtx]
 )
 ```
 
