@@ -17,6 +17,9 @@ Component createComponent(
 
 Creates a component class.
 
+### Component
+The base class for vidom components if they're defined via ES2015 classes.
+
 ### mountToDom
 ```
 void mountToDom(
