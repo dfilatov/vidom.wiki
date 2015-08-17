@@ -1,10 +1,6 @@
 Let's create a simple application which represents a sorted list of users with ability to add and remove users from it.
 
-First of all, we need to import required methods from vidom module.
-```js
-import { createNode, Component, mountToDom } from 'vidom';
-```
-Then figure out how to decompose our application to the components. We'll use the following structure:
+First of all we need to figure out how to decompose our application to the components. We'll use the following structure:
 ```
 App
 |-- UserList
@@ -12,6 +8,12 @@ App
 `-- NewUser
 ```
 
+Then let's import required methods from vidom module.
+```js
+import { createNode, Component, mountToDom } from 'vidom';
+```
+
+### App
 Our top component `App` is a stateful component which will be responsible for the maintenance of the state of our application: a list of users represented by a regular array. In turn each user is a plain object with `id` and `login` fields.
 We'll support two operations: adding a new user and removing existing one.
 
@@ -62,6 +64,7 @@ function generateId() {
 }
 ```
 
+### UserList
 The next component `UserList` is very simple, it just renders wrapping `<ul>` and creates corresponding nodes for each user.
 ```js
 class UserList extends Component {
@@ -75,6 +78,7 @@ class UserList extends Component {
 }
 ```
 
+### UserListItem
 ```js
 class UserListItem extends Component {
     onRender({ user : { id, login }, onRemove }) {
@@ -91,6 +95,7 @@ class UserListItem extends Component {
 }
 ```
 
+### NewUser
 ```js
 class NewUser extends Component {
     onInit() {
