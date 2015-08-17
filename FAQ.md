@@ -1,3 +1,8 @@
+  * [How to deal with the component state?](#how-to-deal-with-the-component-state)
+  * [How to set the value of `<textarea>`?](#how-to-set-the-value-of-textarea)
+  * [How to set the value of `<select>`?](#how-to-set-the-value-of-select)
+  * [How to set arbitrary html coming from another system?](#how-to-set-arbitrary-html-coming-from-another-system)
+
 ### How to deal with the component state?
 To put in a nutshell, vidom has no such stuff like "state" by default. But you can easily implement a helper which enables you to deal with the state:
 ```js
