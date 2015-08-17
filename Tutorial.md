@@ -4,15 +4,16 @@ First of all, we need to import required methods from vidom module.
 ```js
 import { createNode, Component, mountToDom } from 'vidom';
 ```
-Then figure out how to decompose our application to the components. We will use following structure:
+Then figure out how to decompose our application to the components. We'll use the following structure:
 ```
 App
 |-- UserList
-|   `-- User
+|   `-- UserListItem
 `-- NewUser
 ```
 
-Our top component `App` will be responsible for keeping state of our application: a list of users represented by a regular array. In turn each user is a plain object with `id` and `login` fields.
+Our top component `App` is a stateful component which will be responsible for the maintenance of the state of our application: a list of users represented by a regular array. In turn each user is a plain object with `id` and `login` fields.
+We'll support two operations: adding a new user and removing existing one.
 
 ```js
 class App extends Component {
@@ -53,7 +54,7 @@ class App extends Component {
     }
 }
 ```
-In `onAddUser` we are using `generateId()` function so let's define it:
+In `onAddUser` we're using `generateId()` function so let's define it:
 ```js
 let counter = 0;
 function generateId() {
@@ -61,47 +62,9 @@ function generateId() {
 }
 ```
 
-Full source of example:
+The next component `UserList` is very simple, it just renders wrapping `<ul>` and creates corresponding nodes for each user.
 ```js
-import { createNode, createComponent, mountToDom } from 'vidom';
-
-let counter = 0;
-function generateId() {
-    return counter++;
-}
-
-const App = createComponent({
-    onInit() {
-        this._users = [];
-    },
-
-    onRender() {
-        return createNode('div')
-            .attrs({ className : 'app' })
-            .children([
-                createNode(NewItem)
-                    .key('new-user')
-                    .attrs({ onAdd : login => this.onAddUser(login) }),
-                createNode(UserList)
-                    .key('user-list')
-                    .attrs({ list : this._users, onRemove : id => this.onRemoveUser(id) })
-            ]);
-    },
-
-    onAddUser(login) {
-        this._users.push({ id : generateId(), login });
-        this._users.sort((a, b) => a.login > b.login);
-
-        this.update();
-    },
-
-    onRemoveUser(id) {
-        this._users = this._users.filter(item => item.id !== id);
-        this.update();
-    }
-});
-
-const UserList = createComponent({
+class UserList extends Component {
     onRender({ list, onRemove }) {
         return createNode('ul').children(list.map(user => {
             return createNode(UserListItem)
@@ -109,9 +72,11 @@ const UserList = createComponent({
                 .attrs({ user, onRemove })
         }));
     }
-});
+}
+```
 
-const UserListItem = createComponent({
+```js
+class UserListItem extends Component {
     onRender({ user : { id, login }, onRemove }) {
         return createNode('li').children([
             createNode('span')
@@ -123,21 +88,23 @@ const UserListItem = createComponent({
                 .children('remove')
         ]);
     }
-});
+}
+```
 
-const NewItem = createComponent({
+```js
+class NewUser extends Component {
     onInit() {
         this._login = '';
-    },
+    }
 
     onRender() {
         return createNode('input').attrs({
             type : 'login',
-            placeholder : 'enter new user',
+            placeholder : 'enter new login',
             value : this._login,
             onKeyUp : e => this.onKeyUp(e)
         });
-    },
+    }
 
     onKeyUp(e) {
         let value = e.target.value;
@@ -155,7 +122,10 @@ const NewItem = createComponent({
 
         this.update();
     }
-});
+}
+```
 
+And the final touch — mounting our application to the DOM:
+```js
 mountToDom(document.getElementById('app-root'), createNode(App));
 ```
