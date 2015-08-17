@@ -14,6 +14,46 @@ App
 
 Our top component `App` will be responsible for keeping state of our application: a list of users represented by a regular array. In turn each user is a plain object with `id` and `login` fields.
 
+```js
+class App extends Component {
+    // onInit() hook is a best place to store initial state. Let's use `this._users` for the list of users.
+    onInit() {
+        this._users = [];
+    }
+
+    // onRender() hook is called when the component needs to be rendered. 
+    onRender() {
+        return createNode('div')
+            .attrs({ className : 'app' })
+            .children([
+                createNode(NewUser)
+                    .key('new-user')
+                    .attrs({ onAdd : login => this.onAddUser(login) }),
+                createNode(UserList)
+                    .key('user-list')
+                    .attrs({ list : this._users, onRemove : id => this.onRemoveUser(id) })
+            ]);
+    }
+
+    onAddUser(login) {
+        // Just adding a new user to the array and resorting it.
+        this._users.push({ id : generateId(), login });
+        this._users.sort((a, b) => a.login > b.login);
+
+        // We should call update to reflect state changes to the rendering
+        this.update();
+    }
+
+    onRemoveUser(id) {
+        // Just removing a user from the array using "id".
+        this._users = this._users.filter(item => item.id !== id);
+
+        // And reflecting changes
+        this.update();
+    }
+}
+```
+
 Full source of example:
 ```js
 import { createNode, createComponent, mountToDom } from 'vidom';
