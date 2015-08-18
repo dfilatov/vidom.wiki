@@ -10,7 +10,7 @@ App
 
 Then let's import required methods from vidom module.
 ```js
-import { createNode, Component, mountToDom } from 'vidom';
+import { node, Component, mountToDom } from 'vidom';
 ```
 
 ### App
@@ -26,13 +26,13 @@ class App extends Component {
 
     // onRender() hook is called when the component needs to be rendered. 
     onRender() {
-        return createNode('div')
+        return node('div')
             .attrs({ className : 'app' })
             .children([
-                createNode(NewUser)
+                node(NewUser)
                     .key('new-user')
                     .attrs({ onAdd : login => this.onAddUser(login) }),
-                createNode(UserList)
+                node(UserList)
                     .key('user-list')
                     .attrs({ list : this._users, onRemove : id => this.onRemoveUser(id) })
             ]);
@@ -69,8 +69,8 @@ The next component `UserList` is very simple, it just renders wrapping `<ul>` an
 ```js
 class UserList extends Component {
     onRender({ list, onRemove }) {
-        return createNode('ul').children(list.map(user => {
-            return createNode(UserListItem)
+        return node('ul').children(list.map(user => {
+            return node(UserListItem)
                 .key(user.id)
                 .attrs({ user, onRemove })
         }));
@@ -83,11 +83,11 @@ class UserList extends Component {
 ```js
 class UserListItem extends Component {
     onRender({ user : { id, login }, onRemove }) {
-        return createNode('li').children([
-            createNode('span')
+        return node('li').children([
+            node('span')
                 .key('login')
                 .children(login),
-            createNode('button')
+            node('button')
                 .key('remove')
                 .attrs({ onClick : e => onRemove(id) })
                 .children('remove')
@@ -104,7 +104,7 @@ class NewUser extends Component {
     }
 
     onRender() {
-        return createNode('input').attrs({
+        return node('input').attrs({
             type : 'login',
             placeholder : 'enter new login',
             value : this._login,
@@ -133,5 +133,5 @@ class NewUser extends Component {
 
 And the final touch — mounting our application to the DOM:
 ```js
-mountToDom(document.getElementById('app-root'), createNode(App));
+mountToDom(document.getElementById('app-root'), node(App));
 ```
