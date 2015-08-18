@@ -19,7 +19,7 @@ We'll support two operations: adding a new user and removing existing one.
 
 ```js
 class App extends Component {
-    // onInit() hook is a best place to store initial state. Let's use `this._users` for the list of users.
+    // onInit() hook is the best place to store initial state. Let's use `this._users` for the list of users.
     onInit() {
         this._users = [];
     }
