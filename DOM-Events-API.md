@@ -1,4 +1,4 @@
-You can subscribe to the DOM events just passing corresponding attributes to the virtual node. 
+You can subscribe to the DOM events just passing corresponding attributes to a virtual node. 
 
 ```js
 node('div').attrs({
