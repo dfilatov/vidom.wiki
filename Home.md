@@ -2,7 +2,7 @@
   * [[Top-level API]]
   * [[TagNode API]]
   * [[ComponentNode API]]
-  * [[Events API]]
+  * [[DOM Events API]]
   * [[Component lifecycle]]
   * [[Component methods]]
   * [[Isomorphism]]
