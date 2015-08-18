@@ -49,7 +49,7 @@ vidom.createNode('svg').ns('http://www.w3.org/2000/svg');
 ### children
 ```
 TagNode children(
-    TagNode child | Array<TagNode> children | String text
+    VNode child | Array<VNode> children | String text
 )
 ```
 
