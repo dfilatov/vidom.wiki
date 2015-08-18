@@ -8,7 +8,9 @@ TagNode attrs(
 Sets `attributes` to a node. When this node is mounted to the DOM, attributes will be translated to the corresponding DOM attributes, properties or event handlers.
 
 ```js
-vidom.createNode('input').attrs({
+import { node } from 'vidom';
+
+node('input').attrs({
     className : 'input',
     type : 'text',
     value : 'bla',
@@ -28,9 +30,11 @@ TagNode key(
 Sets a `key` to a node. It should be used when this node is specified as a child of another one.
 
 ```js
-vidom.createNode('div').children([
-    vidom.createNode('div').key('header'),
-    vidom.createNode('div').key('footer')
+import { node } from 'vidom';
+
+node('div').children([
+    node('div').key('header'),
+    node('div').key('footer')
 ]);
 ```
 
@@ -43,7 +47,9 @@ TagNode ns(
 Sets a `ns` namespace to a node.
 
 ```js
-vidom.createNode('svg').ns('http://www.w3.org/2000/svg');
+import { node } from 'vidom';
+
+node('svg').ns('http://www.w3.org/2000/svg');
 ```
 
 ### children
@@ -56,17 +62,19 @@ TagNode children(
 Sets `children` to a node.
 
 ```js
+import { node } from 'vidom';
+
 // multiple children
-vidom.createNode('div').children([
-    vidom.createNode('div').key('header'),
-    vidom.createNode('div').key('footer')
+node('div').children([
+    node('div').key('header'),
+    node('div').key('footer')
 ]);
 
 // single child
-vidom.createNode('div').children(vidom.createNode('span'));
+node('div').children(vidom.createNode('span'));
 
 // text child
-vidom.createNode('div').children('some text');
+node('div').children('some text');
 ```
 
 ### html
@@ -79,5 +87,7 @@ TagNode html(
 Sets arbitratry `html` as an inner html of a node. It can be useful if you need to insert html comes from another system.
 
 ```js
-vidom.createNode('div').html('<div class="btn">button</div>');
+import { node } from 'vidom';
+
+node('div').html('<div class="btn">button</div>');
 ```
