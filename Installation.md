@@ -1,1 +1,4 @@
-Welcome to the vidom wiki!
+via npm:
+```
+npm install vidom
+```
