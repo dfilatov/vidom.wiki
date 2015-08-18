@@ -7,24 +7,36 @@ node('div').attrs({
 ```
 
 Supported DOM events:
-* onMouseOver
-* onMouseMove
-* onMouseOut
-* onMouseDown
-* onMouseUp
-* onClick
-* onDblClick
-* onKeyDown
-* onKeyPress
-* onKeyUp
-* onChange
-* onInput
-* onSubmit
-* onFocus
-* onBlur
-* onScroll
-* onLoad
-* onUnload
+  * onMouseOver
+  * onMouseMove
+  * onMouseOut
+  * onMouseDown
+  * onMouseUp
+  * onClick
+  * onDblClick
+  * onKeyDown
+  * onKeyPress
+  * onKeyUp
+  * onChange
+  * onInput
+  * onSubmit
+  * onFocus
+  * onBlur
+  * onDragStart
+  * onDrag
+  * onDragEnter
+  * onDragOver
+  * onDragLeave
+  * onDragEnd
+  * onDrop
+  * onScroll
+  * onWheel
+  * onLoad
+  * onError
+  * onContextMenu
+  * onCopy
+  * onCut
+  * onPaste 
 
 The event handlers will get instances of `SyntheticEvent` with the following properties and methods:
 * `String` type
