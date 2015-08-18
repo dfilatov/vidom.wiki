@@ -34,7 +34,7 @@ vidom.createNode(App).children([
 ### children
 ```
 TagNode children(
-    TagNode child | Array<TagNode> children | String text
+    VNode child | Array<VNode> children | String text
 )
 ```
 
