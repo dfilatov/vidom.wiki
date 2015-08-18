@@ -135,3 +135,72 @@ And the final touch — mounting our application to the DOM:
 ```js
 mountToDom(document.getElementById('app-root'), node(App));
 ```
+
+## Further improvements
+The state management in such stateful components as `App` and `NewUser` can be improved using approach described in [[FAQ#how-to-deal-with-the-component-state]]. Here is refactored code:
+```js
+class App extends StatefulComponent {
+    getInitialState() {
+        return { users : [] };
+    }
+
+    onRender() {
+        return node('div')
+            .attrs({ className : 'app' })
+            .children([
+                node(NewUser)
+                    .key('new-user')
+                    .attrs({ onAdd : login => this.onAddUser(login) }),
+                node(UserList)
+                    .key('user-list')
+                    .attrs({ list : this.getState().users, onRemove : id => this.onRemoveUser(id) })
+            ]);
+    }
+
+    onAddUser(login) {
+        this.setState({
+            users : this.getState().users
+                .concat({ id : generateId(), login })
+                .sort((a, b) => a.login > b.login)
+        });
+    }
+
+    onRemoveUser(id) {
+        this.setState({
+            users : this.getState().users.filter(item => item.id !== id)
+        });
+    }
+}
+```
+
+```js
+class NewUser extends StatefulComponent {
+    getInitialState() {
+        return { login : '' };
+    }
+
+    onRender() {
+        return node('input').attrs({
+            type : 'login',
+            placeholder : 'enter new login',
+            value : this.getState().login,
+            onKeyUp : e => this.onKeyUp(e)
+        });
+    }
+
+    onKeyUp(e) {
+        let value = e.target.value;
+
+        if(e.nativeEvent.keyCode === 13) {
+            value = value.trim();
+            if(value) {
+                this.setState({ login : '' });
+                this.getAttrs().onAdd(value);
+            }
+        }
+        else {
+            this.setState({ login : value });
+        }
+    }
+}
+```
