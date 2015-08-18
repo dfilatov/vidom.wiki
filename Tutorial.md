@@ -79,7 +79,7 @@ class UserList extends Component {
 ```
 
 ### UserListItem
-`UserListItem` renders user's login and button to remove user from the list.
+`UserListItem` renders user's login and button to remove user from the list by click.
 ```js
 class UserListItem extends Component {
     onRender({ user : { id, login }, onRemove }) {
