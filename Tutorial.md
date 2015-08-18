@@ -72,7 +72,7 @@ class UserList extends Component {
         return node('ul').children(list.map(user => {
             return node(UserListItem)
                 .key(user.id)
-                .attrs({ user, onRemove })
+                .attrs({ user, onRemove });
         }));
     }
 }
