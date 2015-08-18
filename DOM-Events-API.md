@@ -1,3 +1,11 @@
+You can subscribe to the DOM events just passing corresponding attributes to the virtual node. 
+
+```js
+node('div').attrs({
+    onClick : function() { ... }
+});
+```
+
 Supported DOM events:
 * onMouseOver
 * onMouseMove
