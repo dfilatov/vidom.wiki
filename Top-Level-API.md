@@ -1,6 +1,6 @@
-### createNode
+### node
 ```
-VNode createNode(
+VNode node(
     String tag | Component component
 )
 ```
