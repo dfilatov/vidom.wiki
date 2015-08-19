@@ -3,6 +3,7 @@
   * [How to set the value of `<select>`?](#how-to-set-the-value-of-select)
   * [How to deal with the multiple `<select>`?](#how-to-deal-with-the-multiple-select)
   * [How to set arbitrary html coming from another system?](#how-to-set-arbitrary-html-coming-from-another-system)
+  * [How to use SVG?](#how-to-use-svg)
 
 ### How to deal with the component state?
 To put in a nutshell, vidom has no such stuff like "state" by default. But you can easily implement a helper which enables you to deal with the state:
@@ -59,4 +60,18 @@ Use `html` method of `TagNode`.
 
 ```js
 node('div').html('<p class="para">some text<br/>another text</p>');
+```
+
+### How to use SVG, MathML?
+Just specify corresponding namespace in `<svg>`/`<math>` element.
+
+```js
+node('svg')
+    .ns('http://www.w3.org/2000/svg')
+    .children([
+        node('path').attrs({ fill : '#fc0', d : 'M3 19h14v19h-14z' }),
+        node('path').attrs({ fill : '#e4b702', d : 'M17 19h18v19h-18z' }),
+        node('path').attrs({ fill : '#333', d : 'M13 7v12h25l-12-12h-13z' }),
+        node('path').attrs({ fill : '#666', d : 'M12 7l-12 12h14l12-12h-14z' })
+    ]);
 ```
