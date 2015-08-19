@@ -3,7 +3,7 @@
   * [How to set the value of `<select>`?](#how-to-set-the-value-of-select)
   * [How to deal with the multiple `<select>`?](#how-to-deal-with-the-multiple-select)
   * [How to set arbitrary html coming from another system?](#how-to-set-arbitrary-html-coming-from-another-system)
-  * [How to use SVG?](#how-to-use-svg)
+  * [How to use SVG, MathML?](#how-to-use-svg-mathml)
 
 ### How to deal with the component state?
 To put in a nutshell, vidom has no such stuff like "state" by default. But you can easily implement a helper which enables you to deal with the state:
