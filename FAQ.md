@@ -7,7 +7,7 @@
   * [How to use vidom in production mode?](#how-to-run-vidom-in-production-mode)
 
 ### How to deal with the component state?
-To put in a nutshell, vidom has no such stuff like "state" by default. But you can easily implement a helper which enables you to deal with the state:
+To put in a nutshell, Vidom has no such stuff like "state" by default. But you can easily implement a helper which enables you to deal with the state:
 ```js
 import { Component } from 'vidom';
 
