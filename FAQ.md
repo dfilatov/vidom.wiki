@@ -4,7 +4,7 @@
   * [How to deal with the multiple `<select>`?](#how-to-deal-with-the-multiple-select)
   * [How to set arbitrary html coming from another system?](#how-to-set-arbitrary-html-coming-from-another-system)
   * [How to use SVG, MathML?](#how-to-use-svg-mathml)
-  * [How to use Vidom in production mode?](#how-to-run-vidom-in-production-mode)
+  * [How to use Vidom in production mode?](#how-to-use-vidom-in-production-mode)
 
 ### How to deal with the component state?
 To put in a nutshell, Vidom has no such stuff like "state" by default. But you can easily implement a helper which enables you to deal with the state:
