@@ -1,3 +1,4 @@
+  * [[Getting started]]
   * [[Tutorial]]
   * [[Top-level API]]
   * [[TagNode API]]
