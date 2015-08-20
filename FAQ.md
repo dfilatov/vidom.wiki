@@ -4,7 +4,7 @@
   * [How to deal with the multiple `<select>`?](#how-to-deal-with-the-multiple-select)
   * [How to set arbitrary html coming from another system?](#how-to-set-arbitrary-html-coming-from-another-system)
   * [How to use SVG, MathML?](#how-to-use-svg-mathml)
-  * [How to use vidom in production mode?](#how-to-run-vidom-in-production-mode)
+  * [How to use Vidom in production mode?](#how-to-run-vidom-in-production-mode)
 
 ### How to deal with the component state?
 To put in a nutshell, Vidom has no such stuff like "state" by default. But you can easily implement a helper which enables you to deal with the state:
@@ -77,7 +77,7 @@ node('svg')
     ]);
 ```
 
-### How to use vidom in production mode?
+### How to use Vidom in production mode?
 By default, Vidom works in development mode. To use Vidom in production mode, set the environment variable NODE_ENV to production. It's also recommended to use such tools as [envify](https://github.com/hughsk/envify) and [UglifyJS](https://github.com/mishoo/UglifyJS2) to completely eliminate the extra code.
 
 
