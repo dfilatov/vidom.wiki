@@ -20,4 +20,4 @@ import { node, Component, mountToDom } from 'vidom';
 ```
 
 ## Production mode
-Please pay attention [how to use Vidom in production mode](../FAQ/#how-to-use-vidom-in-production-mode).
+Please pay attention [how to use Vidom in production mode](./FAQ/#how-to-use-vidom-in-production-mode).
