@@ -15,10 +15,11 @@ import { node, Component, mountToDom } from 'vidom';
 ```
 
 ### As standalone script
+#### Dev version
 ```html
 <script src="node_modules/vidom/dist/vidom.js"></script>
 ```
-or
+#### Production version
 ```html
 <script src="node_modules/vidom/dist/vidom.min.js"></script>
 ```
