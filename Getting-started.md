@@ -15,11 +15,9 @@ import { node, Component, mountToDom } from 'vidom';
 ```
 
 ### As standalone script
-#### Dev version
 ```html
 <script src="node_modules/vidom/dist/vidom.js"></script>
 ```
-#### Production version
-```html
-<script src="node_modules/vidom/dist/vidom.min.js"></script>
-```
+
+## Production mode
+Please pay attention [how to use Vidom in production mode](../FAQ/#how-to-use-vidom-in-production-mode).
