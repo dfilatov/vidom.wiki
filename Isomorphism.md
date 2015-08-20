@@ -15,3 +15,5 @@ import { node, mountToDom } from 'vidom';
 
 mountToDom(document.getElementById('my-app-root'), node(MyApp));
 ```
+
+### NOTE Be careful, Vidom uses naive approach that a passed virtual tree corresponds existing DOM tree.
