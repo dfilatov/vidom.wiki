@@ -5,11 +5,20 @@ npm install vidom
 ```
 
 ## Usage
-### CommonJs
+### In CommonJs
 ```js
 var vidom = require('vidom');
 ```
-### ES2015
+### In ES2015
 ```js
 import { node, Component, mountToDom } from 'vidom';
+```
+
+### As standalone script
+```html
+<script src="node_modules/vidom/dist/vidom.js"></script>
+```
+or
+```html
+<script src="node_modules/vidom/dist/vidom.min.js"></script>
 ```
