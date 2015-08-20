@@ -78,7 +78,7 @@ node('svg')
 ```
 
 ### How to use Vidom in production mode?
-By default, Vidom works in development mode. To use Vidom in production mode, set the environment variable NODE_ENV to production. It's also recommended to use such tools as [envify](https://github.com/hughsk/envify) and [UglifyJS](https://github.com/mishoo/UglifyJS2) to completely eliminate the extra code.
+By default, Vidom works in development mode. To use Vidom in production mode, set the environment variable `NODE_ENV` to `production`. It's also recommended to use such tools as [envify](https://github.com/hughsk/envify) and [UglifyJS](https://github.com/mishoo/UglifyJS2) to completely eliminate the extra code.
 
 
 If you're using standalone version just switch source to the minified version:
