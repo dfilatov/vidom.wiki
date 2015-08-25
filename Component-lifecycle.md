@@ -33,6 +33,16 @@ void onAttrsReceive(
 ```
 The callback will be invoked each time when a component is receiving new attributes.
 
+### shouldUpdate
+```
+Boolean shouldUpdate(
+    Object newAttrs,
+    Object prevAttrs
+)
+```
+The callback will be invoked each time before a component is going to perform update.
+If it returns `false` a component won't be updated and rerendered.
+
 ### onUpdate
 ```
 void onUpdate(
