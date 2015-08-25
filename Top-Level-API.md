@@ -30,7 +30,10 @@ import { createComponent, node } from 'vidom';
 
 const MyComponent = vidom.createComponent({
     onRender(attrs) {
-        return node('div').attrs({ className : 'my-component', onClick : attrs.onClick });
+        return node('div').attrs({
+            className : 'my-component',
+            onClick : attrs.onClick
+        });
     }
 });
 ```
@@ -41,7 +44,10 @@ import { Component, node } from 'vidom';
 
 class MyComponent extends Component {
     onRender(attrs) {
-        return node('div').attrs({ className : 'my-component', onClick : attrs.onClick });
+        return node('div').attrs({
+            className : 'my-component',
+            onClick : attrs.onClick
+        });
     }
 }
 ```
