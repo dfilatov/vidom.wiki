@@ -6,6 +6,15 @@ VNode node(
 ```
 
 Creates a virtual node with the given `tag` or with a custom `component`.
+```js
+import { node } from 'vidom';
+
+// TagNode
+const tagNode = node('div');
+
+// ComponentNode
+const componentNode = node(MyComponent);
+```
 
 ### createComponent
 ```
@@ -16,10 +25,26 @@ Component createComponent(
 ```
 
 Creates a component class.
+```js
+import { createComponent, node } from 'vidom';
 
+const MyComponent = vidom.createComponent({
+    onRender(attrs) {
+        return node('div').attrs({ className : 'my-component', onClick : attrs.onClick });
+    }
+});
+```
 ### Component
 The base class for vidom components if they're defined via ES2015 classes.
+```js
+import { Component, node } from 'vidom';
 
+class MyComponent extends Component {
+    onRender(attrs) {
+        return node('div').attrs({ className : 'my-component', onClick : attrs.onClick });
+    }
+}
+```
 ### mountToDom
 ```
 void mountToDom(
