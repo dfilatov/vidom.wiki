@@ -1,9 +1,10 @@
+Component's lifecycle is represented by various hooks called by Vidom at specific points.
 ### onInit
 ```
 void onInit()
 ```
 
-The callback will be invoked after a component has been created. It's a good place to create initial state for the stateful components.
+The callback will be invoked once after a component has been created. It's a good place to create initial state for the stateful components.
 
 ### onRender
 ```
@@ -21,7 +22,7 @@ void onMount(
     Object attrs
 )
 ```
-The callback will be invoked after a component has been mounted to the DOM.
+The callback will be invoked once after a component has been mounted to the DOM.
 
 ### onAttrsReceive
 ```
@@ -30,6 +31,7 @@ void onAttrsReceive(
     Object prevAttrs
 )
 ```
+The callback will be invoked each time when a component is receiving new attributes.
 
 ### onUpdate
 ```
@@ -38,11 +40,11 @@ void onUpdate(
 )
 ```
 
-The callback will be invoked after a component has updated its DOM.
+The callback will be invoked each time after a component has updated its DOM.
 
 ### onUnmount
 ```
 void onUnmount()
 ```
 
-The callback will be invoked before a component is unmounted from the DOM.
+The callback will be invoked once before a component is unmounted from the DOM.
