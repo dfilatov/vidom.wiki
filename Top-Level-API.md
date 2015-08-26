@@ -82,7 +82,11 @@ void mountToDom(
 ```
 
 Unmounts a virtual tree from a `domNode`. A callback `cb` will be invoked with a `cbCtx` context after a virtual tree has been unmounted from the DOM. If there's no mounted virtual tree nothing will happen.
+```js
+import { unmountFromDom } from 'vidom';
 
+unmountFromDom(document.getElementById('app-root'));
+```
 ### renderToString
 ```
 String renderToString(
@@ -91,3 +95,8 @@ String renderToString(
 ```
 
 Renders a virtual `node` to the plain string. It can be used in isomorphic applications to render markup on server and then use it on client to adopt to a virtual tree.
+```js
+import { node, renderToString } from 'vidom';
+
+const str = renderToString(node('div'));
+```
