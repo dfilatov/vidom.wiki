@@ -4,6 +4,7 @@
   * [How to deal with the multiple `<select>`?](#how-to-deal-with-the-multiple-select)
   * [How to set arbitrary html coming from another system?](#how-to-set-arbitrary-html-coming-from-another-system)
   * [How to use SVG, MathML?](#how-to-use-svg-mathml)
+  * [How to set dom reference in JSX?](#how-to-set-dom-reference-in-jsx)
   * [How to use Vidom in production mode?](#how-to-use-vidom-in-production-mode)
 
 ### How to deal with the component state?
@@ -77,9 +78,16 @@ node('svg')
     ]);
 ```
 
+### How to set dom reference in JSX?
+Use `dom-ref` attribute.
+```js
+<div class="input">
+    <input dom-ref="control" class="input__control"/>
+</div>
+```
+
 ### How to use Vidom in production mode?
 By default, Vidom works in dev mode. To use Vidom in production mode, set the environment variable `NODE_ENV` to `production`. It's also recommended to use such tools as [envify](https://github.com/hughsk/envify) and [UglifyJS](https://github.com/mishoo/UglifyJS2) to completely eliminate the extra code presented in dev mode.
-
 
 If you're using standalone version just switch source to the minified version:
 ```html
