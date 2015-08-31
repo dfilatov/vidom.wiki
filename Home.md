@@ -6,5 +6,6 @@
   * [[DOM Events API]]
   * [[Component lifecycle]]
   * [[Component methods]]
+  * [[JSX]]
   * [[Isomorphism]]
   * [[FAQ]]
