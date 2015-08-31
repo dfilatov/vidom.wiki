@@ -1,0 +1,1 @@
+Vidom supports JSX via [babel-plugin-vidom-jsx](https://github.com/dfilatov/babel-plugin-vidom-jsx). Just enable this plugin to your build process.
