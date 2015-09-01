@@ -77,6 +77,15 @@ node('svg')
         node('path').attrs({ fill : '#666', d : 'M12 7l-12 12h14l12-12h-14z' })
     ]);
 ```
+in JSX:
+```html
+<svg xmlns="http://www.w3.org/2000/svg">
+    <path fill="#fc0" d="M3 19h14v19h-14z"/>
+    <path fill="#e4b702" d="M17 19h18v19h-18z"/>
+    <path fill="#333" d="M13 7v12h25l-12-12h-13z"/>
+    <path fill="#666" d="M12 7l-12 12h14l12-12h-14z"/>
+</svg>
+```
 
 ### How to set dom reference in JSX?
 Use `dom-ref` attribute.
