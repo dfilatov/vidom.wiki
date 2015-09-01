@@ -4,18 +4,18 @@ Vidom supports JSX via [babel-plugin-vidom-jsx](https://github.com/dfilatov/babe
 ```
 npm i --save-dev babel-plugin-vidom-jsx
 ```
-
-## Babel
+## Usage
+### Babel
 ```
 babel --plugins babel-plugin-vidom-jsx script.js
 ```
 
-## Browserify + babelify
+### Browserify + babelify
 ```
 browserify -t [ babelify --plugins babel-plugin-vidom-jsx ] script.js
 ```
 
-## Webpack + babel-loader
+### Webpack + babel-loader
 webpack.config.js:
 ```js
 loaders: [
