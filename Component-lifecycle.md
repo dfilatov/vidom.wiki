@@ -46,7 +46,8 @@ If it returns `false` a component won't be updated and rerendered.
 ### onUpdate
 ```
 void onUpdate(
-    Object attrs
+    Object newAttrs,
+    Object prevAttrs
 )
 ```
 
