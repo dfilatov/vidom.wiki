@@ -5,6 +5,7 @@ void update(
     [Object cbCtx]
 )
 ```
+Schedules rerender of a component.
 
 ### isMounted
 ```
@@ -19,6 +20,7 @@ VNode setDomRef(
     VNode node
 )
 ```
+Sets a named reference to the given DOM element.
 
 ### getDomRef
 ```
@@ -26,3 +28,4 @@ Node getDomRef(
     String ref
 )
 ```
+Returns the DOM element by the given reference.
