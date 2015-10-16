@@ -114,7 +114,7 @@ class NewUser extends Component {
     }
 
     onChange(e) {
-        this._login = value;
+        this._login = e.target.value;
         this.update();
     }
 
@@ -185,22 +185,22 @@ class NewUser extends StatefulComponent {
             type : 'login',
             placeholder : 'enter new login',
             value : this.getState().login,
+            onChange : e => this.onChange(e),
             onKeyUp : e => this.onKeyUp(e)
         });
     }
 
-    onKeyUp(e) {
-        let value = e.target.value;
+    onChange(e) {
+        this.setState({ login : value });
+    }
 
+    onKeyUp(e) {
         if(e.nativeEvent.keyCode === 13) {
-            value = value.trim();
+            const value = e.target.value.trim();
             if(value) {
                 this.setState({ login : '' });
                 this.getAttrs().onAdd(value);
             }
-        }
-        else {
-            this.setState({ login : value });
         }
     }
 }
