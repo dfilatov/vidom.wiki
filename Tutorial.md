@@ -108,22 +108,23 @@ class NewUser extends Component {
             type : 'login',
             placeholder : 'enter new login',
             value : this._login,
+            onChange : e => this.onChange(e),
             onKeyUp : e => this.onKeyUp(e)
         });
     }
 
-    onKeyUp(e) {
-        let value = e.target.value;
+    onChange(e) {
+        this._login = value;
+        this.update();
+    }
 
+    onKeyUp(e) {
         if(e.nativeEvent.keyCode === 13) {
-            value = value.trim();
+            const value = e.target.value.trim();
             if(value) {
                 this._login = '';
                 this.getAttrs().onAdd(value);
             }
-        }
-        else {
-            this._login = value;
         }
 
         this.update();
