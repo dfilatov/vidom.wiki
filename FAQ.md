@@ -31,7 +31,7 @@ class StatefulComponent extends Component {
     }
 }
 ```
-After that all you need to do is inherit your stateful components from `StatefulComponent` instead of `Component`.
+After that all you need to do is to inherit your stateful components from `StatefulComponent` instead of `Component`.
 
 ### How to set the value of `<textarea>`?
 Vidom supports the only way to set the value of `<textarea>` — via `value` attribute. Don't try to set the value using children.
