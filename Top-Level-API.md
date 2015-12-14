@@ -1,19 +1,24 @@
 ### node
 ```
 VNode node(
-    String tag | Component component
+    String tag | Component component | Function functionComponent
 )
 ```
 
-Creates a virtual node with the given `tag` or with a custom `component`.
+Creates a virtual node with the given `tag`, the custom `component` or the custom lightweight `functionComponent`.
 ```js
 import { node } from 'vidom';
+import MyComponent from './MyComponent';
+import MyFunctionComponent from './MyFunctionComponent';
 
 // TagNode
 const tagNode = node('div');
 
 // ComponentNode
 const componentNode = node(MyComponent);
+
+// FunctionComponentNode
+const functionComponentNode = node(MyFunctionComponent);
 ```
 
 ### createComponent
