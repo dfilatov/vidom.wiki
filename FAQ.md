@@ -36,7 +36,7 @@ After that all you need to do is to inherit your stateful components from `State
 ### How to set the value of `<textarea>`?
 Vidom supports the only way to set the value of `<textarea>` — via `value` attribute. Don't try to set the value using children.
 ```js
-node('select').attrs({ value : 'content of textarea' });
+node('textarea').attrs({ value : 'content of textarea' });
 ```
 ### How to set the value of `<select>`?
 Vidom supports the only way to set the value of `<select>` — via `value` attribute. Don't try to use `selectedIndex` attribute or set `selected` attribute of `<option>`.
