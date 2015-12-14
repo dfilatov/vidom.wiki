@@ -3,6 +3,7 @@
   * [[Top-level API]]
   * [[TagNode API]]
   * [[ComponentNode API]]
+  * [[FunctionComponentNode API]]
   * [[DOM Events API]]
   * [[Component lifecycle]]
   * [[Component methods]]
