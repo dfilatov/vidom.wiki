@@ -64,7 +64,7 @@ The callback will be invoked each time after a component has updated its DOM.
 
 ### onChildContextRequest
 ```
-void onChildContextRequest(
+Object onChildContextRequest(
     Object attrs
 )
 ```
