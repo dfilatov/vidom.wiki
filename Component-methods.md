@@ -29,3 +29,9 @@ Node getDomRef(
 )
 ```
 Returns the DOM element by the given reference.
+
+### getContext
+```
+Object getContext()
+```
+Returns the current context.
