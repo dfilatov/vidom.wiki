@@ -62,6 +62,15 @@ void onUpdate(
 
 The callback will be invoked each time after a component has updated its DOM.
 
+### onChildContextRequest
+```
+void onChildContextRequest(
+    Object attrs
+)
+```
+
+The callback will be invoked each time before a component is going to pass its context to children.
+
 ### onUnmount
 ```
 void onUnmount()
