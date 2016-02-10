@@ -30,6 +30,12 @@ Node getDomRef(
 ```
 Returns the DOM element by the given reference.
 
+### getAttrs
+```
+Object getAttrs()
+```
+Returns the current attributes.
+
 ### getContext
 ```
 Object getContext()
