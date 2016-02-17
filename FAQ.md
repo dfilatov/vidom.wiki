@@ -89,7 +89,7 @@ in JSX:
 
 ### How to set dom reference in JSX?
 Use `dom-ref` attribute.
-```js
+```html
 <div class="input">
     <input dom-ref="control" class="input__control"/>
 </div>
