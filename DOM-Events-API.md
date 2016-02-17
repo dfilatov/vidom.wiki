@@ -5,11 +5,17 @@ node('div').attrs({
     onClick : function() { ... }
 });
 ```
+in JSX:
+```xml
+<div onClick={ function() { ... } }>
+```
 
 Supported DOM events:
   * onMouseOver
   * onMouseMove
   * onMouseOut
+  * onMouseEnter
+  * onMouseLeave
   * onMouseDown
   * onMouseUp
   * onClick
