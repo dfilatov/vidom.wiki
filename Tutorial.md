@@ -19,13 +19,15 @@ We'll support two operations: adding a new user and removing existing one.
 
 ```js
 class App extends Component {
-    // onInit() hook is the best place to store initial state. Let's use `this._users` for the list of users.
-    onInit() {
-        this._users = [];
+    // store empty array as initial list of users
+    onInitialStateRequest() {
+        return { users : [] };
     }
 
     // onRender() hook is called when the component needs to be rendered. 
     onRender() {
+        const { users } = this.getState();
+
         return node('div')
             .attrs({ className : 'app' })
             .children([
@@ -34,25 +36,26 @@ class App extends Component {
                     .attrs({ onAdd : login => this.onAddUser(login) }),
                 node(UserList)
                     .key('user-list')
-                    .attrs({ list : this._users, onRemove : id => this.onRemoveUser(id) })
+                    .attrs({ list : users, onRemove : id => this.onRemoveUser(id) })
             ]);
     }
 
     onAddUser(login) {
+        const { users } = this.getState();
         // Just adding a new user to the array and resorting it.
-        this._users.push({ id : generateId(), login });
-        this._users.sort((a, b) => a.login > b.login);
-
-        // We should call update to reflect state changes to the rendering
-        this.update();
+        this.setState({
+            users : users
+                .concat({ id : generateId(), login })
+                .sort((a, b) => a.login > b.login)
+        });
     }
 
     onRemoveUser(id) {
+        const { users } = this.getState();
         // Just removing a user from the array using "id".
-        this._users = this._users.filter(item => item.id !== id);
-
-        // And reflecting changes
-        this.update();
+        this.setState({
+            users : users.filter(item => item.id !== id)
+        });
     }
 }
 ```
@@ -99,99 +102,24 @@ class UserListItem extends Component {
 ### NewUser
 ```js
 class NewUser extends Component {
-    onInit() {
-        this._login = '';
-    }
-
-    onRender() {
-        return node('input').attrs({
-            type : 'login',
-            placeholder : 'enter new login',
-            value : this._login,
-            onChange : e => this.onChange(e),
-            onKeyUp : e => this.onKeyUp(e)
-        });
-    }
-
-    onChange(e) {
-        this._login = e.target.value;
-        this.update();
-    }
-
-    onKeyUp(e) {
-        if(e.nativeEvent.keyCode === 13) {
-            const value = e.target.value.trim();
-            if(value) {
-                this._login = '';
-                this.getAttrs().onAdd(value);
-            }
-        }
-
-        this.update();
-    }
-}
-```
-
-And the final touch — mounting our application to the DOM:
-```js
-mountToDom(document.getElementById('app-root'), node(App));
-```
-
-## Further improvements
-The state management in such stateful components as `App` and `NewUser` can be improved using approach described in [[FAQ#how-to-deal-with-the-component-state]]. Here is refactored code:
-```js
-class App extends StatefulComponent {
-    getInitialState() {
-        return { users : [] };
-    }
-
-    onRender() {
-        return node('div')
-            .attrs({ className : 'app' })
-            .children([
-                node(NewUser)
-                    .key('new-user')
-                    .attrs({ onAdd : login => this.onAddUser(login) }),
-                node(UserList)
-                    .key('user-list')
-                    .attrs({ list : this.getState().users, onRemove : id => this.onRemoveUser(id) })
-            ]);
-    }
-
-    onAddUser(login) {
-        this.setState({
-            users : this.getState().users
-                .concat({ id : generateId(), login })
-                .sort((a, b) => a.login > b.login)
-        });
-    }
-
-    onRemoveUser(id) {
-        this.setState({
-            users : this.getState().users.filter(item => item.id !== id)
-        });
-    }
-}
-```
-
-```js
-class NewUser extends StatefulComponent {
-    getInitialState() {
+    onInitialStateRequest() {
         return { login : '' };
     }
 
     onRender() {
+        const { login } = this.getState();
+
         return node('input').attrs({
             type : 'login',
             placeholder : 'enter new login',
-            value : this.getState().login,
+            value : login,
             onChange : e => this.onChange(e),
             onKeyUp : e => this.onKeyUp(e)
         });
     }
 
     onChange(e) {
-        this.setState({ login : value });
+        this.setState({ login : e.target.value });
     }
 
     onKeyUp(e) {
@@ -204,4 +132,9 @@ class NewUser extends StatefulComponent {
         }
     }
 }
+```
+
+And the final touch — mounting our application to the DOM:
+```js
+mountToDom(document.getElementById('app-root'), node(App));
 ```
