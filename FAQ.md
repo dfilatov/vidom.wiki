@@ -1,4 +1,3 @@
-  * [How to deal with the component state?](#how-to-deal-with-the-component-state)
   * [How to set the value of `<textarea>`?](#how-to-set-the-value-of-textarea)
   * [How to set the value of `<select>`?](#how-to-set-the-value-of-select)
   * [How to deal with the multiple `<select>`?](#how-to-deal-with-the-multiple-select)
@@ -6,32 +5,6 @@
   * [How to use SVG, MathML?](#how-to-use-svg-mathml)
   * [How to set dom reference in JSX?](#how-to-set-dom-reference-in-jsx)
   * [How to use Vidom in production mode?](#how-to-use-vidom-in-production-mode)
-
-### How to deal with the component state?
-To put in a nutshell, Vidom has no such stuff like "state" by default. But you can easily implement a helper which enables you to deal with the state:
-```js
-import { Component } from 'vidom';
-
-class StatefulComponent extends Component {
-    onInit() {
-        this._state = this.getInitialState(this.getAttrs());
-    }
-
-    getInitialState() {
-        return {};
-    }
-
-    setState(state) {
-        this._state = { ...this._state, ...state };
-        this.update();
-    }
-
-    getState() {
-        return this._state;
-    }
-}
-```
-After that all you need to do is to inherit your stateful components from `StatefulComponent` instead of `Component`.
 
 ### How to set the value of `<textarea>`?
 Vidom supports the only way to set the value of `<textarea>` — via `value` attribute. Don't try to set the value using children.
