@@ -36,7 +36,7 @@ void setState(
     Object state
 )
 ```
-Updates the current state. The given state will be merged with the current state.
+Updates the current state and schedules rerender of a component. The given state will be merged with the current state.
 
 ### getState
 ```
