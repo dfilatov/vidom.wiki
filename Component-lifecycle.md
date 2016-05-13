@@ -12,7 +12,7 @@ Object onInitialStateRequest(
     Object attrs
 )
 ```
-The callback will be invoked once while a component is being created. The result will be stored as an initial state.
+The callback will be invoked once while a component instance is being created. The result will be stored as an initial state.
 
 ### onInit
 ```
@@ -21,7 +21,7 @@ void onInit(
 )
 ```
 
-The callback will be invoked once after a component has been created and an initial state has been calculated.
+The callback will be invoked once after a component instance has been created and an initial state has been calculated.
 
 ### onRender
 ```
