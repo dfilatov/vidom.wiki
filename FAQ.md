@@ -68,8 +68,8 @@ Use `dom-ref` attribute.
 </div>
 ```
 
-### How to use Vidom in production mode?
-By default Vidom works in dev mode. To use Vidom in production mode, set the environment variable `NODE_ENV` to `production`. It's also recommended to use such tools as [envify](https://github.com/hughsk/envify) and [UglifyJS](https://github.com/mishoo/UglifyJS2) to completely eliminate the extra code presented in dev mode.
+### How to switch Vidom to production mode?
+By default Vidom works in dev mode. To switch Vidom to production mode, set the environment variable `NODE_ENV` to `production`. It's also recommended to use such tools as [envify](https://github.com/hughsk/envify) and [UglifyJS](https://github.com/mishoo/UglifyJS2) to completely eliminate the extra code presented in dev mode.
 
 If you're using standalone version just switch source to the minified version:
 ```html
