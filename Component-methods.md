@@ -30,6 +30,26 @@ Node getDomRef(
 ```
 Returns the DOM element by the given reference.
 
+### setState
+```
+void setState(
+    Object state
+)
+```
+Updates the current state. The given state will be merged with the current state.
+
+### getState
+```
+Object getState()
+```
+Returns the current state.
+
+### getPrevState
+```
+Object getPrevState()
+```
+Returns the previous state. It may be used within `shouldUpdate` lifecycle method to calculate difference with the current state.
+
 ### getAttrs
 ```
 Object getAttrs()
