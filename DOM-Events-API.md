@@ -20,6 +20,10 @@ Supported DOM events:
   * onMouseUp
   * onClick
   * onDblClick
+  * onTouchStart
+  * onTouchMove
+  * onTouchEnd
+  * onTouchCancel
   * onKeyDown
   * onKeyPress
   * onKeyUp
@@ -52,3 +56,4 @@ The event handlers will get instances of `SyntheticEvent` with the following pro
 * `Boolean` isPropagationStopped()
 * `void` preventDefault()
 * `Boolean` isDefaultPrevented()
+* `void` persist()
