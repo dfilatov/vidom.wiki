@@ -7,6 +7,7 @@
   * [[DOM Events API]]
   * [[Component lifecycle]]
   * [[Component methods]]
+  * [[Function component]]
   * [[JSX]]
   * [[Isomorphism]]
   * [[FAQ]]
