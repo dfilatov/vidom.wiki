@@ -1,4 +1,4 @@
-Component's lifecycle is represented by various hooks called by Vidom at specific points.
+Component's lifecycle is represented via various hooks called by Vidom at specific points.
 
 ### getDefaultAttrs
 ```
