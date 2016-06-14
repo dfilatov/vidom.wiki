@@ -2,6 +2,7 @@
   * [[Tutorial]]
   * [[Top-level API]]
   * [[TagNode API]]
+  * [[FragmentNode API]]
   * [[ComponentNode API]]
   * [[FunctionComponentNode API]]
   * [[DOM Events API]]
