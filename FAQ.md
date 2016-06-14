@@ -1,4 +1,4 @@
-  * [How to return from `onRender` multiple children without unwanted wrapper?](#how-to-return-from-onrender-multiple-children-without-unwanted-wrapper)
+  * [How to return multiple children without unwanted wrapper from `onRender`?](#how-to-return-multiple-children-without-unwanted-wrapper-from-onrender)
   * [How to set the value of `<textarea>`?](#how-to-set-the-value-of-textarea)
   * [How to set the value of `<select>`?](#how-to-set-the-value-of-select)
   * [How to deal with the multiple `<select>`?](#how-to-deal-with-the-multiple-select)
@@ -7,7 +7,7 @@
   * [How to set dom reference in JSX?](#how-to-set-dom-reference-in-jsx)
   * [How to use Vidom in production mode?](#how-to-use-vidom-in-production-mode)
 
-### How to return from `onRender` multiple children without unwanted wrapper?
+### How to return multiple children without unwanted wrapper from `onRender`?
 Just use fragment.
 ```js
 onRender() {
