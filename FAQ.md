@@ -5,7 +5,7 @@
   * [How to set arbitrary html coming from another system?](#how-to-set-arbitrary-html-coming-from-another-system)
   * [How to use SVG, MathML?](#how-to-use-svg-mathml)
   * [How to set dom reference in JSX?](#how-to-set-dom-reference-in-jsx)
-  * [How to switch Vidom to production mode?](#how-to-use-vidom-in-production-mode)
+  * [How to switch Vidom to production mode?](#how-to-switch-vidom-to-production-mode)
 
 ### How to return multiple children without unwanted wrapper from `onRender`?
 Just use fragment.
