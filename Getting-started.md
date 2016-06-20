@@ -19,5 +19,10 @@ import { node, Component, mountToDom } from 'vidom';
 <script src="node_modules/vidom/dist/vidom.js"></script>
 ```
 
+### Pre-bundled script via CDN:
+```html
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vidom/0.3.3/vidom.js"></script>
+```
+
 ## Production mode
-Please pay attention [how to use Vidom in production mode](./FAQ/#how-to-use-vidom-in-production-mode).
+Please pay attention [how to switch Vidom to production mode](./FAQ/#how-to-switch-vidom-to-production-mode).
