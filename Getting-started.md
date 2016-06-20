@@ -1,10 +1,19 @@
 ## Installation
-The easiest way to install Vidom is using npm:
+The easiest way to get Vidom is to include pre-built bundle from CDN:
+```html
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vidom/0.3.3/vidom.js"></script>
+```
+It injects `vidom` global into your environment.
+
+### npm
+If you're using npm, you can install Vidom via:
 ```
 npm install vidom
 ```
-
 ## Usage
+### Pre-build bundle
+Just use global `vidom`.
+
 ### In CommonJs
 ```js
 var vidom = require('vidom');
@@ -12,16 +21,6 @@ var vidom = require('vidom');
 ### In ES2015
 ```js
 import { node, Component, mountToDom } from 'vidom';
-```
-
-### As standalone script
-```html
-<script src="node_modules/vidom/dist/vidom.js"></script>
-```
-
-### Pre-bundled script via CDN:
-```html
-<script src="https://cdnjs.cloudflare.com/ajax/libs/vidom/0.3.3/vidom.js"></script>
 ```
 
 ## Production mode
