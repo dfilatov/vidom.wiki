@@ -91,14 +91,9 @@ Use `dom-ref` attribute.
 ```
 
 ### How to switch Vidom to production mode?
-By default Vidom works in dev mode. To switch Vidom to production mode, set the environment variable `NODE_ENV` to `production`. It's also recommended to use such tools as [envify](https://github.com/hughsk/envify) and [UglifyJS](https://github.com/mishoo/UglifyJS2) to completely eliminate the extra code presented in dev mode.
+By default Vidom works in dev mode. To switch Vidom to production mode, set the environment variable `NODE_ENV` to `production` during your build step. It's also recommended to use such tools as [envify](https://github.com/hughsk/envify) and [UglifyJS](https://github.com/mishoo/UglifyJS2) to completely eliminate the extra code presented in dev mode.
 
-If you're using CDN version, just switch source to the pre-bundled minified version:
+If you're using CDN, just switch source to the pre-bundled minified version:
 ```html
 <script src="https://cdnjs.cloudflare.com/ajax/libs/vidom/0.3.3/vidom.min.js"></script>
-```
-
-If you're using standalone version, just switch source to the minified version:
-```html
-<script src="node_modules/vidom/dist/vidom.min.js"></script>
 ```
