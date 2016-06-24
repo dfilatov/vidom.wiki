@@ -20,6 +20,17 @@ node('input').attrs({
 });
 ```
 
+jsx equivalent:
+```html
+<input
+    class="input"
+    type="text"
+    value="bla"
+    onChange={ function() { ... } }
+    onFocus={ function() { ... } }
+/>
+```
+
 ### key
 ```
 TagNode key(
@@ -34,8 +45,18 @@ import { node } from 'vidom';
 
 node('div').children([
     node('div').key('header'),
+    node('div').key('content'),
     node('div').key('footer')
 ]);
+```
+
+jsx equivalent:
+```html
+<div>
+    <div key="header"/>
+    <div key="content"/>
+    <div key="footer"/>
+</div>
 ```
 
 ### ns
@@ -52,6 +73,11 @@ import { node } from 'vidom';
 node('svg').ns('http://www.w3.org/2000/svg');
 ```
 
+jsx equivalent:
+```html
+<svg ns="http://www.w3.org/2000/svg"/>
+```
+
 ### children
 ```
 TagNode children(
@@ -65,16 +91,34 @@ Sets `children` to a node.
 import { node } from 'vidom';
 
 // multiple children
-node('div').children([
-    node('div').key('header'),
-    node('div').key('footer')
+node('dl').children([
+    node('dt'),
+    node('dd')
 ]);
 
 // single child
-node('div').children(vidom.createNode('span'));
+node('div').children(node('span'));
 
 // text child
 node('div').children('some text');
+```
+
+jsx equivalent:
+```html
+// multiple children
+<dl>
+    <dt/>
+    <dd/>
+</dl>
+
+// single child
+<div>
+    <span/>
+</div>
+
+// text child
+<div>some text</div>
+
 ```
 
 ### html
@@ -90,4 +134,9 @@ Sets arbitratry `html` as an inner html of a node. It can be useful if you need 
 import { node } from 'vidom';
 
 node('div').html('<div class="btn">button</div>');
+```
+
+jsx equivalent:
+```html
+<div html={ '<div class="btn">button</div>' }/>
 ```
