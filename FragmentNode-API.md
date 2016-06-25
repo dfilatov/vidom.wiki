@@ -7,7 +7,7 @@ FragmentNode key(
 )
 ```
 
-Sets a `key` to a node. It should be used when this node is specified as a child of another one.
+Sets a `key` to a node. It can be used to help Vidom to reconcile child nodes after inserts, updates, or removes.
 
 ```js
 import { node } from 'vidom';
@@ -18,10 +18,18 @@ node('table').children([
 ]);
 ```
 
+jsx equivalent:
+```html
+<table>
+    <fragment key="header"/>
+    <fragment key="footer"/>
+</div>
+```
+
 ### children
 ```
 TagNode children(
-    VNode child | Array<VNode> children | String text
+    VNode child | Array<VNode> children
 )
 ```
 
@@ -30,13 +38,16 @@ Sets `children` to a node.
 ```js
 import { node } from 'vidom';
 
-// multiple children
 node('fragment').children([
-    node('div').key('header'),
-    node('div').key('footer')
+    node('tr'),
+    node('tr')
 ]);
+```
 
-// single child
-node('fragment').children(vidom.createNode('span'));
-
+jsx equivalent:
+```html
+<fragment>
+    <tr/>
+    <tr/>
+</fragment>
 ```
