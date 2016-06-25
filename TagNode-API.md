@@ -53,9 +53,9 @@ node('div').children([
 jsx equivalent:
 ```html
 <div>
-    <div key="header"/>
-    <div key="content"/>
-    <div key="footer"/>
+    <div key="id1"/>
+    <div key="id2"/>
+    <div key="id3"/>
 </div>
 ```
 
