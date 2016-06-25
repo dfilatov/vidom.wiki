@@ -38,15 +38,15 @@ TagNode key(
 )
 ```
 
-Sets a `key` to a node. It should be used when this node is specified as a child of another one.
+Sets a `key` to a node. It can be used to help Vidom to reconcile child nodes after inserts, updates, or removes.
 
 ```js
 import { node } from 'vidom';
 
 node('div').children([
-    node('div').key('header'),
-    node('div').key('content'),
-    node('div').key('footer')
+    node('div').key('id1'),
+    node('div').key('id2'),
+    node('div').key('id3')
 ]);
 ```
 
@@ -128,7 +128,7 @@ TagNode html(
 )
 ```
 
-Sets arbitratry `html` as an inner html of a node. It can be useful if you need to insert html comes from another system.
+Sets arbitratry `html` as an inner html of a node. It can be useful if you need to insert html coming from another system.
 
 ```js
 import { node } from 'vidom';
