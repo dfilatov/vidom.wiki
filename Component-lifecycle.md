@@ -45,7 +45,9 @@ The callback will be invoked once after a component has been mounted to the DOM.
 ```
 void onAttrsReceive(
     Object newAttrs,
-    Object prevAttrs
+    Object prevAttrs,
+    Array<VNode> | null newChildren,
+    Array<VNode> | null oldChildren
 )
 ```
 The callback will be invoked each time when a component is receiving new attributes.
@@ -54,7 +56,9 @@ The callback will be invoked each time when a component is receiving new attribu
 ```
 Boolean shouldUpdate(
     Object newAttrs,
-    Object prevAttrs
+    Object prevAttrs,
+    Array<VNode> | null newChildren,
+    Array<VNode> | null oldChildren
 )
 ```
 The callback will be invoked each time before a component is going to perform update.
@@ -64,7 +68,9 @@ If it returns `false` a component won't be updated and rerendered.
 ```
 void onUpdate(
     Object newAttrs,
-    Object prevAttrs
+    Object prevAttrs,
+    Array<VNode> | null newChildren,
+    Array<VNode> | null oldChildren
 )
 ```
 
