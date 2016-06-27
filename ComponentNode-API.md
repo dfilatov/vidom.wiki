@@ -62,3 +62,20 @@ TagNode children(
 ```
 
 Sets `children` to a node.
+
+```js
+import { node } from 'vidom';
+
+node(Popup).children([
+    node(Input),
+    node(Button)
+]);
+```
+
+jsx equivalent:
+```html
+<Popup>
+    <Input/>
+    <Button/>
+</Popup>
+```
