@@ -11,10 +11,19 @@ Sets `attributes` to a node. When this node is mounted to the DOM, attributes wi
 import { node } from 'vidom';
 
 node(MyComponent).attrs({
-    title : 'MyComponent',
+    title : 'myComponent',
     size : 10,
     onSizeChange : function() { ... }
 });
+```
+
+jsx equivalent:
+```html
+<MyComponent
+    title="myComponent"
+    size="10"
+    onSizeChange={ function() { ... } }
+/>
 ```
 
 ### key
@@ -24,15 +33,25 @@ TagNode key(
 )
 ```
 
-Sets a `key` to a node. It should be used when this node is specified as a child of another one.
+Sets a `key` to a node.
 
 ```js
 import { node } from 'vidom';
 
-node(App).children([
-    node(Header).key('header'),
-    node(Footer).key('footer')
+node('div').children([
+    node(ListItem).key('id1'),
+    node(ListItem).key('id2'),
+    node(ListItem).key('id3')
 ]);
+```
+
+jsx equivalent:
+```html
+<div>
+    <ListItem key="id1"/>
+    <ListItem key="id2"/>
+    <ListItem key="id3"/>
+</div>
 ```
 
 ### children
