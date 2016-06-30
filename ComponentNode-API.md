@@ -5,7 +5,7 @@ TagNode attrs(
 )
 ```
 
-Sets `attributes` to a node. When this node is mounted to the DOM, attributes will be passed to the corresponding [component](./ComponentNode-API).
+Sets `attributes` to a node. When this node is mounted to the DOM, attributes will be passed to the corresponding component.
 
 ```js
 import { node } from 'vidom';
