@@ -11,42 +11,63 @@ in JSX:
 ```
 
 Supported DOM events:
-  * onMouseOver
-  * onMouseMove
-  * onMouseOut
-  * onMouseEnter
-  * onMouseLeave
-  * onMouseDown
-  * onMouseUp
-  * onClick
-  * onDblClick
-  * onTouchStart
-  * onTouchMove
-  * onTouchEnd
-  * onTouchCancel
-  * onKeyDown
-  * onKeyPress
-  * onKeyUp
-  * onChange
-  * onInput
-  * onSubmit
-  * onFocus
   * onBlur
-  * onDragStart
-  * onDrag
-  * onDragEnter
-  * onDragOver
-  * onDragLeave
-  * onDragEnd
-  * onDrop
-  * onScroll
-  * onWheel
-  * onLoad
-  * onError
+  * onCanPlay
+  * onCanPlayThrough
+  * onChange
+  * onClick
+  * onComplete
   * onContextMenu
   * onCopy
   * onCut
-  * onPaste 
+  * onDblClick
+  * onDrag
+  * onDragEnd
+  * onDragEnter
+  * onDragLeave
+  * onDragOver
+  * onDragStart
+  * onDrop
+  * onDurationChange
+  * onEmptied
+  * onEnded
+  * onError
+  * onFocus
+  * onInput
+  * onKeyDown
+  * onKeyPress
+  * onKeyUp
+  * onLoad
+  * onLoadedData
+  * onLoadedMetadata
+  * onLoadStart
+  * onMouseDown
+  * onMouseEnter
+  * onMouseLeave
+  * onMouseMove
+  * onMouseOut
+  * onMouseOver
+  * onMouseUp
+  * onPaste
+  * onPause
+  * onPlay
+  * onPlaying
+  * onProgress
+  * onRateChange
+  * onScroll
+  * onSeeked
+  * onSeeking
+  * onStalled
+  * onSubmit
+  * onSuspend
+  * onTimeUpdate
+  * onTouchCancel
+  * onTouchEnd
+  * onTouchMove
+  * onTouchStart
+  * onVolumeChange
+  * onWaiting
+  * onWheel
 
 The event handlers will get instances of `SyntheticEvent` with the following properties and methods:
 * `String` type
