@@ -9,7 +9,8 @@ The callback will be invoked once after a first instance of a component has been
 ### onInitialStateRequest
 ```
 Object onInitialStateRequest(
-    Object attrs
+    Object attrs,
+    Array<VNode> | null children,
 )
 ```
 The callback will be invoked once while a component instance is being created. The result will be stored as an initial state.
@@ -17,7 +18,8 @@ The callback will be invoked once while a component instance is being created. T
 ### onInit
 ```
 void onInit(
-    Object attrs
+    Object attrs,
+    Array<VNode> | null children,
 )
 ```
 
@@ -27,7 +29,7 @@ The callback will be invoked once after a component instance has been created an
 ```
 VNode onRender(
     Object attrs,
-    Array children
+    Array<VNode> | null children
 )
 ```
 
@@ -36,7 +38,8 @@ The callback will be invoked when a component should be rendered. It's an essent
 ### onMount
 ```
 void onMount(
-    Object attrs
+    Object attrs,
+    Array<VNode> | null children
 )
 ```
 The callback will be invoked once after a component has been mounted to the DOM.
