@@ -33,6 +33,10 @@ Vidom supports the only way to set the value of `<textarea>` — via `value` att
 ```js
 node('textarea').attrs({ value : 'content of textarea' });
 ```
+in JSX:
+```html
+<textarea value="content of textarea"/>
+```
 ### How to set the value of `<select>`?
 Vidom supports the only way to set the value of `<select>` — via `value` attribute. Don't try to use `selectedIndex` attribute or set `selected` attribute of `<option>`.
 ```js
@@ -40,6 +44,13 @@ node('select').attrs({ value : 2 }).children([
     node('option').attrs({ value : 1 }),
     node('option').attrs({ value : 2 }) // this option will be selected
 ]);
+```
+in JSX:
+```html
+<select value="2">
+    <option value="1"/>
+    <option value="2"/>
+</select>
 ```
 ### How to deal with the multiple `<select>`?
 Just set `multiple` attribute to `true` and use an array in `value` attribute.
@@ -93,7 +104,7 @@ Use `dom-ref` attribute.
 ### How to switch Vidom to production mode?
 By default Vidom works in dev mode. To switch Vidom to production mode, set the environment variable `NODE_ENV` to `production` during your build step. It's also recommended to use such tools as [envify](https://github.com/hughsk/envify) and [UglifyJS](https://github.com/mishoo/UglifyJS2) to completely eliminate the extra code presented in dev mode.
 
-If you're using CDN, just switch source to the pre-bundled minified version:
+If you're using CDN, just switch script source to the minified version:
 ```html
 <script src="https://cdnjs.cloudflare.com/ajax/libs/vidom/0.3.14/vidom.min.js"></script>
 ```
