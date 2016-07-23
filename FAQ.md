@@ -106,5 +106,5 @@ By default Vidom works in dev mode. To switch Vidom to production mode, set the 
 
 If you're using CDN, just switch script source to the minified version:
 ```html
-<script src="https://cdnjs.cloudflare.com/ajax/libs/vidom/0.3.14/vidom.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vidom/0.3.15/vidom.min.js"></script>
 ```
