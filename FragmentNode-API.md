@@ -1,4 +1,4 @@
-Fragment node is intented to be used in case of you need to render or manipulate multiple nodes without unwanted DOM wrappers.
+Fragment node is intented to be used in case you need to render or manipulate multiple nodes without unwanted DOM wrappers.
 
 ### key
 ```
