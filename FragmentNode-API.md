@@ -23,7 +23,7 @@ jsx equivalent:
 <table>
     <fragment key="header"/>
     <fragment key="footer"/>
-</div>
+</table>
 ```
 
 ### children
