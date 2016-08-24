@@ -69,6 +69,10 @@ Use `html` method of `TagNode`.
 ```js
 node('div').html('<p class="para">some text<br/>another text</p>');
 ```
+in JSX:
+```html
+<div html={ '<p class="para">some text<br/>another text</p>' }/>
+```
 
 ### How to use SVG, MathML?
 Just specify corresponding namespace in `<svg>`/`<math>` element.
