@@ -1,7 +1,7 @@
   * [How to return multiple children without unwanted wrapper from `onRender`?](#how-to-return-multiple-children-without-unwanted-wrapper-from-onrender)
   * [How to set the value of `<textarea>`?](#how-to-set-the-value-of-textarea)
   * [How to set the value of `<select>`?](#how-to-set-the-value-of-select)
-  * [How to deal with the multiple `<select>`?](#how-to-deal-with-the-multiple-select)
+  * [How to deal with the multi-value `<select>`?](#how-to-deal-with-the-multi-value-select)
   * [How to set arbitrary html coming from another system?](#how-to-set-arbitrary-html-coming-from-another-system)
   * [How to use SVG, MathML?](#how-to-use-svg-mathml)
   * [How to set dom reference in JSX?](#how-to-set-dom-reference-in-jsx)
@@ -52,7 +52,7 @@ in JSX:
     <option value="2"/>
 </select>
 ```
-### How to deal with the multiple `<select>`?
+### How to deal with the multi-value `<select>`?
 Just set `multiple` attribute to `true` and use an array in `value` attribute.
 
 ```js
