@@ -56,41 +56,40 @@ class MyComponent extends Component {
     }
 }
 ```
-### mountToDom
+### mount
 ```
-void mountToDom(
+void mount(
     Node domNode,
     VNode node,
-    [Function cb],
-    [Object cbCtx]
+    [Object ctx],
+    [Function cb]
 )
 ```
 
-Mounts a virtual `node` to a `domNode`. A callback `cb` will be invoked with a `cbCtx` context after a virtual tree has been mounted to the DOM. There're three possible variants what Vidom will do:
+Mounts a virtual `node` to a `domNode`. A callback `cb` will be invoked after a virtual tree has been mounted to the DOM. There're three possible variants what Vidom will do:
   * If there's no any mounted virtual tree and `domNode` is empty. Vidom will just render a new DOM tree.
   * If there's another mounted virtual tree already. Vidom will apply corresponding patch to the DOM.
   * If there's no any mounted virtual tree and `domNode` isn't empty. Vidom will try to adopt the existing DOM tree to the mounted virtual one. In such cases you have to ensure that the virtual tree fully matches existing DOM.
 ```js
-import { node, mountToDom } from 'vidom';
+import { node, mount } from 'vidom';
 
-mountToDom(
+mount(
     document.getElementById('app-root'),
     node('div').children('Hello world!'));
 ```
-### unmountFromDom
+### unmount
 ```
-void mountToDom(
+void unmount(
     Node domNode,
-    [Function cb],
-    [Object cbCtx]
+    [Function cb]
 )
 ```
 
-Unmounts a virtual tree from a `domNode`. A callback `cb` will be invoked with a `cbCtx` context after a virtual tree has been unmounted from the DOM. If there's no mounted virtual tree nothing will happen.
+Unmounts a virtual tree from a `domNode`. A callback `cb` will be invoked after a virtual tree has been unmounted from the DOM. If there's no mounted virtual tree nothing will happen.
 ```js
-import { unmountFromDom } from 'vidom';
+import { unmount } from 'vidom';
 
-unmountFromDom(document.getElementById('app-root'));
+unmount(document.getElementById('app-root'));
 ```
 ### renderToString
 ```
