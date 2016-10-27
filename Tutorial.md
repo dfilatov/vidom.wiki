@@ -10,7 +10,7 @@ App
 
 Then let's import required methods from vidom module.
 ```js
-import { node, Component, mountToDom } from 'vidom';
+import { node, Component, mount } from 'vidom';
 ```
 
 ### App
@@ -136,5 +136,5 @@ class NewUser extends Component {
 
 And the final touch — mounting our application to the DOM:
 ```js
-mountToDom(document.getElementById('app-root'), node(App));
+mount(document.getElementById('app-root'), node(App));
 ```
