@@ -24,6 +24,12 @@ Object getAttrs()
 ```
 Returns the current attributes.
 
+### getChildren
+```
+Any getChildren()
+```
+Returns the current children.
+
 ### getContext
 ```
 Object getContext()
