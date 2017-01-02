@@ -28,7 +28,7 @@ jsx equivalent:
 
 ### children
 ```
-TagNode children(
+FragmentNode children(
     VNode child | Array<VNode> children
 )
 ```
