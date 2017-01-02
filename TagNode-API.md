@@ -158,10 +158,15 @@ const ref = createRef();
 mount(document.body, node('div').ref(ref), () => {
     const domNode = ref.resolve();
 });
-
 ```
 
 jsx equivalent:
 ```html
-<div ref={ ref }/>
+import { createRef, mount } from 'vidom';
+
+const ref = createRef();
+
+mount(document.body, <div ref={ ref }/>, () => {
+    const domNode = ref.resolve();
+});
 ```
