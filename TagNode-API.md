@@ -155,7 +155,7 @@ import { node, createRef, mount } from 'vidom';
 
 const ref = createRef();
 
-mount(node('div').ref(ref), () => {
+mount(document.body, node('div').ref(ref), () => {
     const domNode = ref.resolve();
 });
 
