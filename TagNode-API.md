@@ -151,22 +151,18 @@ TagNode ref(
 Sets a reference `ref` to a node. After the node has been rendered to DOM, reference will be pointed to the underlying DOM node.
 
 ```js
-import { node, createRef, mount } from 'vidom';
+import { node, createRef } from 'vidom';
 
 const ref = createRef();
 
-mount(document.body, node('div').ref(ref), () => {
-    const domNode = ref.resolve();
-});
+node('div').ref(ref);
 ```
 
 jsx equivalent:
 ```html
-import { createRef, mount } from 'vidom';
+import { createRef } from 'vidom';
 
 const ref = createRef();
 
-mount(document.body, <div ref={ ref }/>, () => {
-    const domNode = ref.resolve();
-});
+<div ref={ ref }/>;
 ```
