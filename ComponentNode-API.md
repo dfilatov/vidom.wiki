@@ -18,7 +18,7 @@ node(MyComponent).attrs({
 ```
 
 jsx equivalent:
-```html
+```jsx
 <MyComponent
     title="myComponent"
     size="10"
@@ -46,7 +46,7 @@ node(List).children([
 ```
 
 jsx equivalent:
-```html
+```jsx
 <List>
     <ListItem key="id1"/>
     <ListItem key="id2"/>
@@ -73,7 +73,7 @@ node(Popup).children([
 ```
 
 jsx equivalent:
-```html
+```jsx
 <Popup>
     <Input/>
     <Button/>
@@ -83,21 +83,19 @@ jsx equivalent:
 ### ref
 ```
 ComponentNode ref(
-    Function callback
+    Reference ref
 )
 ```
 
-Sets a reference `callback` to a node. Callback will be called with the component's instance after the component has been mounted and with `null` after it has been unmounted.
+Sets a reference ref to a node. After the node component has been instantiated, reference will be pointed to the component instance.
 
 ```js
 import { node } from 'vidom';
 
-node(MyComponent).ref(instance => {
-   ...
-});
+node(MyComponent).ref(ref);
 ```
 
 jsx equivalent:
-```html
-<MyComponent ref={ instance => { ... } }/>
+```jsx
+<MyComponent ref={ ref }/>
 ```
