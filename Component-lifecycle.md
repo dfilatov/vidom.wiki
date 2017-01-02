@@ -1,10 +1,10 @@
 Component's lifecycle is represented via various hooks called by Vidom at specific points.
 
-### getDefaultAttrs
+### onDefaultAttrsRequest
 ```
 static Object getDefaultAttrs()
 ```
-The callback will be invoked once after a first instance of a component has been created.
+The callback will be invoked once before a first instance of a component has been created.
 
 ### onInitialStateRequest
 ```
