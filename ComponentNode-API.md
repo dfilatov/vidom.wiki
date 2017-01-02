@@ -92,12 +92,12 @@ Sets a reference `callback` to a node. Callback will be called with the componen
 ```js
 import { node } from 'vidom';
 
-node(MyComponent).ref(function(instance) {
+node(MyComponent).ref(instance => {
    ...
 });
 ```
 
 jsx equivalent:
 ```html
-<MyComponent ref={ function(instance) { ... } }/>
+<MyComponent ref={ instance => { ... } }/>
 ```
