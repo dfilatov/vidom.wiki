@@ -1,6 +1,6 @@
 ### attrs
 ```
-TagNode attrs(
+FunctionComponentNode attrs(
     Object attributes
 )
 ```
@@ -28,7 +28,7 @@ jsx equivalent:
 
 ### key
 ```
-TagNode key(
+FunctionComponentNode key(
     String key
 )
 ```
@@ -47,7 +47,7 @@ node('div').children([
 
 ### children
 ```
-TagNode children(
+FunctionComponentNode children(
     VNode child | Array<VNode> children | String text
 )
 ```
