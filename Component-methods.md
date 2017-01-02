@@ -36,23 +36,6 @@ Object getContext()
 ```
 Returns the current context.
 
-### getDomRef
-```
-Node getDomRef(
-    String ref
-)
-```
-Returns the DOM element by the given reference.
-
-### setDomRef
-```
-VNode setDomRef(
-    String ref,
-    VNode node
-)
-```
-Sets a named reference to the given DOM element.
-
 ### isMounted
 ```
 Boolean isMounted()
