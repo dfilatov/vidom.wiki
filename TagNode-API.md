@@ -21,7 +21,7 @@ node('input').attrs({
 ```
 
 jsx equivalent:
-```html
+```jsx
 <input
     class="input"
     type="text"
@@ -51,7 +51,7 @@ node('div').children([
 ```
 
 jsx equivalent:
-```html
+```jsx
 <div>
     <div key="id1"/>
     <div key="id2"/>
@@ -74,7 +74,7 @@ node('svg').ns('http://www.w3.org/2000/svg');
 ```
 
 jsx equivalent:
-```html
+```jsx
 <svg ns="http://www.w3.org/2000/svg"/>
 ```
 
@@ -104,7 +104,7 @@ node('div').children('some text');
 ```
 
 jsx equivalent:
-```html
+```jsx
 // multiple children
 <dl>
     <dt/>
@@ -137,7 +137,7 @@ node('div').html('<div class="btn">button</div>');
 ```
 
 jsx equivalent:
-```html
+```jsx
 <div html={ '<div class="btn">button</div>' }/>
 ```
 
@@ -151,18 +151,12 @@ TagNode ref(
 Sets a reference `ref` to a node. After the node has been rendered to DOM, reference will be pointed to the underlying DOM node.
 
 ```js
-import { node, createRef } from 'vidom';
-
-const ref = createRef();
+import { node } from 'vidom';
 
 node('div').ref(ref);
 ```
 
 jsx equivalent:
 ```jsx
-import { createRef } from 'vidom';
-
-const ref = createRef();
-
-<div ref={ ref }/>;
+<div ref={ ref }/>
 ```
