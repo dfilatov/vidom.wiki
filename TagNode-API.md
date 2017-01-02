@@ -159,7 +159,7 @@ node('div').ref(ref);
 ```
 
 jsx equivalent:
-```html
+```jsx
 import { createRef } from 'vidom';
 
 const ref = createRef();
