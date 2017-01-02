@@ -1,6 +1,6 @@
 ### attrs
 ```
-TagNode attrs(
+ComponentNode attrs(
     Object attributes
 )
 ```
@@ -28,7 +28,7 @@ jsx equivalent:
 
 ### key
 ```
-TagNode key(
+ComponentNode key(
     String key
 )
 ```
@@ -38,7 +38,7 @@ Sets a `key` to a node.
 ```js
 import { node } from 'vidom';
 
-node('div').children([
+node(List).children([
     node(ListItem).key('id1'),
     node(ListItem).key('id2'),
     node(ListItem).key('id3')
@@ -47,11 +47,11 @@ node('div').children([
 
 jsx equivalent:
 ```html
-<div>
+<List>
     <ListItem key="id1"/>
     <ListItem key="id2"/>
     <ListItem key="id3"/>
-</div>
+</List>
 ```
 
 ### children
@@ -78,4 +78,26 @@ jsx equivalent:
     <Input/>
     <Button/>
 </Popup>
+```
+
+### ref
+```
+ComponentNode ref(
+    Function callback
+)
+```
+
+Sets a reference `callback` to a node. Callback will be called with the component's instance after the component has been mounted and with `null` after it has been unmounted.
+
+```js
+import { node } from 'vidom';
+
+node(MyComponent).ref(function(instance) {
+   ...
+});
+```
+
+jsx equivalent:
+```html
+<MyComponent ref={ function(instance) { ... } }/>
 ```
