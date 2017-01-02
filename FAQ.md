@@ -4,7 +4,7 @@
   * [How to deal with the multi-value `<select>`?](#how-to-deal-with-the-multi-value-select)
   * [How to set arbitrary html coming from another system?](#how-to-set-arbitrary-html-coming-from-another-system)
   * [How to use SVG, MathML?](#how-to-use-svg-mathml)
-  * [How to set dom reference in JSX?](#how-to-set-dom-reference-in-jsx)
+  * [How to get underlying dom node?](#how-to-get-underlying-dom-node)
   * [How to switch Vidom to production mode?](#how-to-switch-vidom-to-production-mode)
 
 ### How to return multiple children without unwanted wrapper from `onRender`?
@@ -18,7 +18,7 @@ onRender() {
 }
 ```
 in JSX:
-```html
+```jsx
 onRender() {
     return (
         <fragment>
@@ -34,7 +34,7 @@ Vidom supports the only way to set the value of `<textarea>` — via `value` att
 node('textarea').attrs({ value : 'content of textarea' });
 ```
 in JSX:
-```html
+```jsx
 <textarea value="content of textarea"/>
 ```
 ### How to set the value of `<select>`?
@@ -46,7 +46,7 @@ node('select').attrs({ value : 2 }).children([
 ]);
 ```
 in JSX:
-```html
+```jsx
 <select value="2">
     <option value="1"/>
     <option value="2"/>
@@ -70,7 +70,7 @@ Use `html` method of `TagNode`.
 node('div').html('<p class="para">some text<br/>another text</p>');
 ```
 in JSX:
-```html
+```jsx
 <div html={ '<p class="para">some text<br/>another text</p>' }/>
 ```
 
@@ -88,7 +88,7 @@ node('svg')
     ]);
 ```
 in JSX:
-```html
+```jsx
 <svg xmlns="http://www.w3.org/2000/svg">
     <path fill="#fc0" d="M3 19h14v19h-14z"/>
     <path fill="#e4b702" d="M17 19h18v19h-18z"/>
@@ -97,14 +97,39 @@ in JSX:
 </svg>
 ```
 
-### How to set dom reference in JSX?
-Use `dom-ref` attribute.
-```html
-<div class="input">
-    <input dom-ref="control" class="input__control"/>
-</div>
-```
+### How to get underlying dom node?
+Use referencies.
+```js
+import { node, createRef, mount } from 'vidom';
 
+const inputRef = createRef();
+
+mount(
+    document.body,
+    node('div')
+        .attrs({ className : 'input' })
+        .children(node('input').ref(inputRef).attrs({ className : 'input__control' })),
+    () => {
+        const domNode = inputRef.resolve();
+        domNode.focus();
+    });
+```
+in JSX:
+```jsx
+import { createRef, mount } from 'vidom';
+
+const inputRef = createRef();
+
+mount(
+    document.body,
+    <div class="input">
+        <input ref={ inputRef } class="input__control"/>
+    </div>,
+    () => {
+        const domNode = inputRef.resolve();
+        domNode.focus();
+    });
+```
 ### How to switch Vidom to production mode?
 By default Vidom works in dev mode. To switch Vidom to production mode, set the environment variable `NODE_ENV` to `production` during your build step. It's also recommended to use such tools as [envify](https://github.com/hughsk/envify) and [UglifyJS](https://github.com/mishoo/UglifyJS2) to completely eliminate the extra code presented in dev mode.
 
