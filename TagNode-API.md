@@ -140,3 +140,25 @@ jsx equivalent:
 ```html
 <div html={ '<div class="btn">button</div>' }/>
 ```
+
+### ref
+```
+TagNode ref(
+    Function callback
+)
+```
+
+Sets a reference `callback` to a node. Callback will be called two times: with a dom node after it has been rendered to DOM and with `null` after it has been removed from DOM.
+
+```js
+import { node } from 'vidom';
+
+node('div').ref(domNode => {
+   ...
+});
+```
+
+jsx equivalent:
+```html
+<div ref={ domNode => { ... } }/>
+```
