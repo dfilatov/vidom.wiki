@@ -108,7 +108,10 @@ mount(
     document.body,
     node('div')
         .attrs({ className : 'input' })
-        .children(node('input').ref(inputRef).attrs({ className : 'input__control' })),
+        .children(
+            node('input')
+                .ref(inputRef)
+                .attrs({ className : 'input__control' })),
     () => {
         const domNode = inputRef.resolve();
         domNode.focus();
