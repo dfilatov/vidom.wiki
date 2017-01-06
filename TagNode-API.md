@@ -144,19 +144,21 @@ jsx equivalent:
 ### ref
 ```
 TagNode ref(
-    Reference ref
+    Function callback
 )
 ```
 
-Sets a reference `ref` to a node. After the node has been rendered to DOM, reference will be pointed to the underlying DOM node.
+Sets a reference callback to a node. Callback will be called two times: with a dom node after it has been rendered to DOM and with `null` after it has been removed from DOM.
 
 ```js
 import { node } from 'vidom';
 
-node('div').ref(ref);
+node('div').ref(domNode => {
+   ...
+});
 ```
 
 jsx equivalent:
 ```jsx
-<div ref={ ref }/>
+<div ref={ domNode => { ... } }/>
 ```
