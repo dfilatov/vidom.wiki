@@ -6,6 +6,7 @@ VNode node(
 ```
 
 Creates a virtual node with the given `tag`, the custom `component` or the custom lightweight `functionComponent`.
+`tag` can also take two special values: `'fragment'` and `'text'` to create `FragmentNode` and `TextNode` respectively.
 ```js
 import { node } from 'vidom';
 import MyComponent from './MyComponent';
@@ -19,6 +20,12 @@ const componentNode = node(MyComponent);
 
 // FunctionComponentNode
 const functionComponentNode = node(MyFunctionComponent);
+
+// FragmentNode
+const fragmentNode = node('fragment');
+
+// TextNode
+const textNode = node('text');
 ```
 
 ### createComponent
@@ -42,8 +49,9 @@ const MyComponent = vidom.createComponent({
     }
 });
 ```
+
 ### Component
-The base class for vidom components if they're defined via ES2015 classes.
+The base class for vidom components to define them via ES2015 classes.
 ```js
 import { Component, node } from 'vidom';
 
@@ -56,6 +64,7 @@ class MyComponent extends Component {
     }
 }
 ```
+
 ### mount
 ```
 void mount(
@@ -77,6 +86,7 @@ mount(
     document.getElementById('app-root'),
     node('div').children('Hello world!'));
 ```
+
 ### unmount
 ```
 void unmount(
@@ -91,6 +101,7 @@ import { unmount } from 'vidom';
 
 unmount(document.getElementById('app-root'));
 ```
+
 ### renderToString
 ```
 String renderToString(
