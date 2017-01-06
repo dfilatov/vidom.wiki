@@ -100,9 +100,9 @@ in JSX:
 ### How to get underlying dom node?
 Use referencies.
 ```js
-import { node, createRef, mount } from 'vidom';
+import { node, mount } from 'vidom';
 
-const inputRef = createRef();
+let inputDomNode;
 
 mount(
     document.body,
@@ -110,27 +110,25 @@ mount(
         .attrs({ className : 'input' })
         .children(
             node('input')
-                .ref(inputRef)
+                .ref(domNode => { inputDomNode = domNode })
                 .attrs({ className : 'input__control' })),
     () => {
-        const domNode = inputRef.resolve();
-        domNode.focus();
+        inputDomNode.focus();
     });
 ```
 in JSX:
 ```jsx
-import { createRef, mount } from 'vidom';
+import { mount } from 'vidom';
 
-const inputRef = createRef();
+let inputDomNode;
 
 mount(
     document.body,
     <div class="input">
-        <input ref={ inputRef } class="input__control"/>
+        <input ref={ domNode => { inputDomNode = domNode } } class="input__control"/>
     </div>,
     () => {
-        const domNode = inputRef.resolve();
-        domNode.focus();
+        inputDomNode.focus();
     });
 ```
 ### How to switch Vidom to production mode?
