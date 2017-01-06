@@ -42,7 +42,6 @@ const MyComponent = vidom.createComponent({
     }
 });
 ```
-
 ### Component
 The base class for vidom components if they're defined via ES2015 classes.
 ```js
@@ -57,33 +56,6 @@ class MyComponent extends Component {
     }
 }
 ```
-
-### createRef
-```
-Ref createRef()
-```
-
-Creates a reference. Referencies can be used to get access to DOM nodes and component instances.
-
-```js
-import { Component, createRef, node } from 'vidom';
-
-class MyComponent extends Component {
-    onInit() {
-        this.inputRef = createRef();
-    }
-
-    onRender(attrs) {
-        return node('input').ref(inputRef);
-    }
-
-    onMount() {
-        const domNode = this.inputRef.resolve(); // domNode points to real DOM node
-        domNode.focus();
-    }
-}
-```
-
 ### mount
 ```
 void mount(
