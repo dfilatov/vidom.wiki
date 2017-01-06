@@ -148,7 +148,7 @@ TagNode ref(
 )
 ```
 
-Sets a reference callback to a node. Callback will be called two times: with a dom node after it has been rendered to DOM and with `null` after it has been removed from DOM.
+Sets a reference callback to a node. Callback is called two times: with a dom node after it has been rendered to DOM and with `null` after it has been removed from DOM.
 
 ```js
 import { node } from 'vidom';
