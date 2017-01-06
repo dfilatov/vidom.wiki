@@ -83,19 +83,21 @@ jsx equivalent:
 ### ref
 ```
 ComponentNode ref(
-    Reference ref
+    Function callback
 )
 ```
 
-Sets a reference ref to a node. After the node component has been instantiated, reference will be pointed to the component instance.
+Sets a reference callback to a node. Callback is called two times: with the component's instance after the component has been mounted and with `null` after it has been unmounted.
 
 ```js
 import { node } from 'vidom';
 
-node(MyComponent).ref(ref);
+node(MyComponent).ref(instance => {
+   ...
+});
 ```
 
 jsx equivalent:
 ```jsx
-<MyComponent ref={ ref }/>
+<MyComponent ref={ instance => { ... } }/>
 ```
