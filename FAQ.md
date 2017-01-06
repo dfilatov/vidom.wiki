@@ -110,7 +110,7 @@ mount(
         .attrs({ className : 'input' })
         .children(
             node('input')
-                .ref(domNode => { inputDomNode = domNode })
+                .ref(domNode => { inputDomNode = domNode; })
                 .attrs({ className : 'input__control' })),
     () => {
         inputDomNode.focus();
@@ -125,7 +125,7 @@ let inputDomNode;
 mount(
     document.body,
     <div class="input">
-        <input ref={ domNode => { inputDomNode = domNode } } class="input__control"/>
+        <input ref={ domNode => { inputDomNode = domNode; } } class="input__control"/>
     </div>,
     () => {
         inputDomNode.focus();
@@ -136,5 +136,5 @@ By default Vidom works in dev mode. To switch Vidom to production mode, set the 
 
 If you're using CDN, just switch script source to the minified version:
 ```html
-<script src="https://cdnjs.cloudflare.com/ajax/libs/vidom/0.6.2/vidom.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vidom/0.6.3/vidom.min.js"></script>
 ```
