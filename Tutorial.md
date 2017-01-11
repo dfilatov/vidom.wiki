@@ -20,8 +20,8 @@ We'll support two operations: adding a new user and removing existing one.
 ```js
 class App extends Component {
     // store empty array as initial list of users
-    onInitialStateRequest() {
-        return { users : [] };
+    onInit() {
+        this.setState({ users : [] });
     }
 
     // onRender() hook is called when the component needs to be rendered. 
@@ -102,8 +102,8 @@ class UserListItem extends Component {
 ### NewUser
 ```js
 class NewUser extends Component {
-    onInitialStateRequest() {
-        return { login : '' };
+    onInit() {
+        this.setState({ login : '' });
     }
 
     onRender() {
