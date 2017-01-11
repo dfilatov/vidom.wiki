@@ -6,15 +6,6 @@ static Object getDefaultAttrs()
 ```
 The callback will be invoked once before a first instance of a component has been created.
 
-### onInitialStateRequest
-```
-Object onInitialStateRequest(
-    Object attrs,
-    Array<VNode> | null children,
-)
-```
-The callback will be invoked once while a component instance is being created. The result will be stored as an initial state.
-
 ### onInit
 ```
 void onInit(
@@ -23,7 +14,7 @@ void onInit(
 )
 ```
 
-The callback will be invoked once after a component instance has been created and an initial state has been calculated.
+The callback will be invoked once after a component instance has been created. It's the best place to set initial state via [`setState`](./Component-methods#setstate).
 
 ### onRender
 ```
