@@ -36,7 +36,7 @@ class MyComponent extends Component {
 ```
 
 ### How to set the initial state of component?
-Call [`setState`](./Component-lifecycle#oninit) inside [`onInit`](./Component-methods#setstate) lifecycle method.
+Call [`setState`](./Component-methods#setstate) inside [`onInit`](./Component-lifecycle#oninit) lifecycle method.
 ```js
 class MyComponent extends Component {
     onInit() {
