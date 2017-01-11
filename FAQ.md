@@ -1,4 +1,5 @@
   * [How to return multiple children without unwanted wrapper from `onRender`?](#how-to-return-multiple-children-without-unwanted-wrapper-from-onrender)
+  * [How to set the initial state of component?](#how-to-set-the-initial-state-of-component)  
   * [How to set the value of `<textarea>`?](#how-to-set-the-value-of-textarea)
   * [How to set the value of `<select>`?](#how-to-set-the-value-of-select)
   * [How to set the value of multi-value `<select>`?](#how-to-set-the-value-of-multi-value-select)
@@ -11,24 +12,39 @@
 ### How to return multiple children without unwanted wrapper from `onRender`?
 Just use fragment.
 ```js
-onRender() {
-    return node('fragment').children([
-        node(InnerComponent1),
-        node(InnerComponent2)
-    ]);
+class MyComponent extends Component {
+    onRender() {
+        return node('fragment').children([
+            node(InnerComponent1),
+            node(InnerComponent2)
+        ]);
+    }
 }
 ```
 in JSX:
 ```jsx
-onRender() {
-    return (
-        <fragment>
-            <InnerComponent1/>
-            <InnerComponent2/>
-        </fragment>
-    );
+class MyComponent extends Component {
+    onRender() {
+        return (
+            <fragment>
+                <InnerComponent1/>
+                <InnerComponent2/>
+            </fragment>
+        );
+    }
 }
 ```
+
+### How to set the initial state of component?
+Call `setState` inside `onInit` lifecycle method.
+```js
+class MyComponent extends Component {
+    onInit() {
+        this.setState({ prop : 'val' });
+    }
+}
+```
+
 ### How to set the value of `<textarea>`?
 Vidom supports the only way to set the value of `<textarea>` — via `value` attribute. Don't try to set the value using children.
 ```js
