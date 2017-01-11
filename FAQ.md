@@ -1,7 +1,7 @@
   * [How to return multiple children without unwanted wrapper from `onRender`?](#how-to-return-multiple-children-without-unwanted-wrapper-from-onrender)
   * [How to set the value of `<textarea>`?](#how-to-set-the-value-of-textarea)
   * [How to set the value of `<select>`?](#how-to-set-the-value-of-select)
-  * [How to deal with the multi-value `<select>`?](#how-to-deal-with-the-multi-value-select)
+  * [How to set the value of multi-value `<select>`?](#how-to-set-the-value-of-multi-value-select)
   * [How to set arbitrary html coming from another system?](#how-to-set-arbitrary-html-coming-from-another-system)
   * [How to use SVG, MathML?](#how-to-use-svg-mathml)
   * [How to get underlying dom node?](#how-to-get-underlying-dom-node)
@@ -49,18 +49,26 @@ in JSX:
 ```jsx
 <select value="2">
     <option value="1"/>
-    <option value="2"/>
+    <option value="2"/> // this option will be selected
 </select>
 ```
-### How to deal with the multi-value `<select>`?
+### How to set the value of multi-value `<select>`?
 Just set `multiple` attribute to `true` and use an array in `value` attribute.
 
 ```js
-node('select').attrs({ multiple : true, value : [2, 3] }).children([
-    node('option').attrs({ value : 1 }),
-    node('option').attrs({ value : 2 }), // this option will be selected
-    node('option').attrs({ value : 3 }) // this option will be selected
+node('select').attrs({ multiple : true, value : ['2', '3'] }).children([
+    node('option').attrs({ value : '1' }),
+    node('option').attrs({ value : '2' }), // this option will be selected
+    node('option').attrs({ value : '3' }) // this option will be selected
 ]);
+```
+in JSX:
+```jsx
+<select multiple value={ ['2', '3'] }>
+    <option value="1"/>
+    <option value="2"/> // this option will be selected
+    <option value="3"/> // this option will be selected
+</select>
 ```
 
 ### How to set arbitrary html coming from another system?
