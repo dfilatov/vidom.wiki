@@ -93,7 +93,7 @@ node('select')
 ```
 in JSX:
 ```jsx
-<select multiple value={ ['2', '3'] } onChange={ (e, value) => { console.log(value); }>
+<select multiple value={ ['2', '3'] } onChange={ (e, value) => { console.log(value); } }>
     <option value="1"/>
     <option value="2"/>
     <option value="3"/>
