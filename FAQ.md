@@ -191,3 +191,7 @@ If you're using CDN, just switch script source to the minified version:
 ```html
 <script src="https://cdnjs.cloudflare.com/ajax/libs/vidom/0.7.0/vidom.min.js"></script>
 ```
+or
+```html
+<script src="https://unpkg.com/vidom@0.7.1/dist/vidom.min.js"></script>
+```
