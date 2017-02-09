@@ -185,13 +185,13 @@ mount(
     });
 ```
 ### How to switch Vidom to production mode?
-By default Vidom works in dev mode. It has a lot of checks to help developers avoid common mistakes. But they may affect performance of your applications. For this reason Vidom has production mode without those checks. To switch Vidom to production mode, set the environment variable `NODE_ENV` to `production` during your build step. It's also recommended to use such tools as [envify](https://github.com/hughsk/envify) and [UglifyJS](https://github.com/mishoo/UglifyJS2) to completely eliminate the extra code presented in dev mode.
+By default Vidom works in dev mode. It has a lot of checks to help developers avoid common mistakes. But they may affect performance of your applications. For this reason Vidom has production mode without any checks. To switch Vidom to production mode, set the environment variable `NODE_ENV` to `production` during your build step. It's also recommended to use such tools as [envify](https://github.com/hughsk/envify) and [UglifyJS](https://github.com/mishoo/UglifyJS2) to completely eliminate the extra code presented in dev mode.
 
 If you're using CDN, just switch script source to the minified version:
 ```html
-<script src="https://cdnjs.cloudflare.com/ajax/libs/vidom/0.7.2/vidom.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vidom/0.8.1/vidom.min.js"></script>
 ```
 or
 ```html
-<script src="https://unpkg.com/vidom@0.7.2/dist/vidom.min.js"></script>
+<script src="https://unpkg.com/vidom@0.8.1/dist/vidom.min.js"></script>
 ```
