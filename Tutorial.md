@@ -17,7 +17,7 @@ import { node, Component, mount } from 'vidom';
 Our top component `App` is a stateful component which will be responsible for the maintenance of the state of our application: a list of users represented by a regular array. In turn each user is a plain object with `id` and `login` fields.
 We'll support two operations: adding a new user and removing existing one.
 
-```js
+```jsx
 class App extends Component {
     // store empty array as initial list of users
     onInit() {
@@ -26,35 +26,29 @@ class App extends Component {
 
     // onRender() hook is called when the component needs to be rendered. 
     onRender() {
-        const { users } = this.getState();
+        const { users } = this.state;
 
-        return node('div')
-            .attrs({ className : 'app' })
-            .children([
-                node(NewUser)
-                    .key('new-user')
-                    .attrs({ onAdd : login => this.onAddUser(login) }),
-                node(UserList)
-                    .key('user-list')
-                    .attrs({ list : users, onRemove : id => this.onRemoveUser(id) })
-            ]);
+        return (
+            <div class="app">
+                <NewUser onAdd={ login => this.onAddUser(login) }/>
+                <UserList list={ users } onRemove={ id => this.onRemoveUser(id) }/>
+            </div>
+        );
     }
 
     onAddUser(login) {
-        const { users } = this.getState();
         // Just adding a new user to the array and resorting it.
         this.setState({
-            users : users
+            users : this.state.users
                 .concat({ id : generateId(), login })
                 .sort((a, b) => a.login > b.login)
         });
     }
 
     onRemoveUser(id) {
-        const { users } = this.getState();
         // Just removing a user from the array using "id".
         this.setState({
-            users : users.filter(item => item.id !== id)
+            users : this.state.users.filter(item => item.id !== id)
         });
     }
 }
@@ -69,53 +63,55 @@ function generateId() {
 
 ### UserList
 The next component `UserList` is very simple, it just renders wrapping `<ul>` and creates corresponding nodes for each user.
-```js
+```jsx
 class UserList extends Component {
-    onRender({ list, onRemove }) {
-        return node('ul').children(list.map(user => {
-            return node(UserListItem)
-                .key(user.id)
-                .attrs({ user, onRemove });
-        }));
+    onRender() {
+        const { list, onRemove } = this.attrs;
+
+        return (
+            <ul>
+                { list.map(user => <UserListItem key={ user.id } user={ user } onRemove={ onRemove }/> }
+            </ul>
+        );
     }
 }
 ```
 
 ### UserListItem
 `UserListItem` renders user's login and button to remove user from the list by click.
-```js
+```jsx
 class UserListItem extends Component {
-    onRender({ user : { id, login }, onRemove }) {
-        return node('li').children([
-            node('span')
-                .key('login')
-                .children(login),
-            node('button')
-                .key('remove')
-                .attrs({ onClick : e => onRemove(id) })
-                .children('remove')
-        ]);
+    onRender() {
+        const { user, onRemove } = this.attrs;
+
+        return (
+            <li>
+                <span>{ user.login }</span>
+                <button onClick={ () => onRemove(user.id) }>remove</button>
+            </li>
+        );
     }
 }
 ```
 
 ### NewUser
-```js
+```jsx
 class NewUser extends Component {
     onInit() {
         this.setState({ login : '' });
     }
 
     onRender() {
-        const { login } = this.getState();
+        const { login } = this.state;
 
-        return node('input').attrs({
-            type : 'login',
-            placeholder : 'enter new login',
-            value : login,
-            onChange : e => this.onChange(e),
-            onKeyUp : e => this.onKeyUp(e)
-        });
+        return (
+            <input
+                placeholder="enter new login"
+                value={ login }
+                onChange={ e => this.onChange(e) }
+                onKeyUp={ e => this.onKeyUp(e) }
+            />
+        );
     }
 
     onChange(e) {
@@ -125,9 +121,10 @@ class NewUser extends Component {
     onKeyUp(e) {
         if(e.nativeEvent.keyCode === 13) {
             const value = e.target.value.trim();
+
             if(value) {
                 this.setState({ login : '' });
-                this.getAttrs().onAdd(value);
+                this.attrs.onAdd(value);
             }
         }
     }
