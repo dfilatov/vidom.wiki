@@ -12,7 +12,7 @@ Sets a `key` to a node. It can be used to help Vidom to reconcile child nodes af
 ```js
 import { node } from 'vidom';
 
-node('table').children([
+node('table').setChildren([
     node('fragment').setKey('header'),
     node('fragment').setKey('footer')
 ]);
@@ -38,7 +38,7 @@ Sets `children` to a node.
 ```js
 import { node } from 'vidom';
 
-node('fragment').children([
+node('fragment').setChildren([
     node('tr'),
     node('tr')
 ]);
