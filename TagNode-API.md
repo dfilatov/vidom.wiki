@@ -1,16 +1,16 @@
-### attrs
+### setAttrs
 ```
-TagNode attrs(
-    Object attributes
+TagNode setAttrs(
+    Object attrs
 )
 ```
 
-Sets `attributes` to a node. When this node is mounted to the DOM, attributes will be translated to the corresponding DOM attributes, properties or event handlers.
+Sets `attrs` to a node. When this node is mounted to the DOM, `attrs` will be translated to the corresponding DOM attributes, properties or event handlers.
 
 ```js
 import { node } from 'vidom';
 
-node('input').attrs({
+node('input').setAttrs({
     className : 'input',
     type : 'text',
     value : 'bla',
@@ -31,9 +31,9 @@ jsx equivalent:
 />
 ```
 
-### key
+### setKey
 ```
-TagNode key(
+TagNode setKey(
     String key
 )
 ```
@@ -44,9 +44,9 @@ Sets a `key` to a node. It can be used to help Vidom to reconcile child nodes af
 import { node } from 'vidom';
 
 node('div').children([
-    node('div').key('id1'),
-    node('div').key('id2'),
-    node('div').key('id3')
+    node('div').setKey('id1'),
+    node('div').setKey('id2'),
+    node('div').setKey('id3')
 ]);
 ```
 
@@ -59,9 +59,9 @@ jsx equivalent:
 </div>
 ```
 
-### ns
+### setNs
 ```
-TagNode ns(
+TagNode setNs(
     String ns
 )
 ```
@@ -80,7 +80,7 @@ jsx equivalent:
 
 ### children
 ```
-TagNode children(
+TagNode setChildren(
     VNode child | Array<VNode> children | String text
 )
 ```
@@ -91,16 +91,16 @@ Sets `children` to a node.
 import { node } from 'vidom';
 
 // multiple children
-node('dl').children([
+node('dl').setChildren([
     node('dt'),
     node('dd')
 ]);
 
 // single child
-node('div').children(node('span'));
+node('div').setChildren(node('span'));
 
 // text child
-node('div').children('some text');
+node('div').setChildren('some text');
 ```
 
 jsx equivalent:
@@ -121,9 +121,9 @@ jsx equivalent:
 
 ```
 
-### html
+### setHtml
 ```
-TagNode html(
+TagNode setHtml(
     String html
 )
 ```
@@ -133,7 +133,7 @@ Sets arbitratry `html` as an inner html of a node. It can be useful if you need 
 ```js
 import { node } from 'vidom';
 
-node('div').html('<div class="btn">button</div>');
+node('div').setHtml('<div class="btn">button</div>');
 ```
 
 jsx equivalent:
@@ -143,7 +143,7 @@ jsx equivalent:
 
 ### ref
 ```
-TagNode ref(
+TagNode setRef(
     Function callback
 )
 ```
@@ -153,7 +153,7 @@ Sets a reference callback to a node. Callback is called two times: with a dom no
 ```js
 import { node } from 'vidom';
 
-node('div').ref(domNode => {
+node('div').setRef(domNode => {
    ...
 });
 ```
