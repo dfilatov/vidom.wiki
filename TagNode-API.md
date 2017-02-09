@@ -141,7 +141,7 @@ jsx equivalent:
 <div html={ '<div class="btn">button</div>' }/>
 ```
 
-### ref
+### setRef
 ```
 TagNode setRef(
     Function callback
