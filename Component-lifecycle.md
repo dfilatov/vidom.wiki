@@ -18,7 +18,7 @@ The callback will be invoked when a component should be rendered. It's an essent
 ```
 void onMount()
 ```
-The callback will be invoked once after a component has been mounted to the DOM.
+The callback will be invoked once after a component has been rendered first time and mounted to the DOM.
 
 ### onAttrsChange
 ```
