@@ -133,5 +133,5 @@ class NewUser extends Component {
 
 And the final touch — mounting our application to the DOM:
 ```js
-mount(document.getElementById('app-root'), <App/>);
+mount(document.body, <App/>);
 ```
