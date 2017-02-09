@@ -43,7 +43,7 @@ Sets a `key` to a node. It can be used to help Vidom to reconcile child nodes af
 ```js
 import { node } from 'vidom';
 
-node('div').children([
+node('div').setChildren([
     node('div').setKey('id1'),
     node('div').setKey('id2'),
     node('div').setKey('id3')
