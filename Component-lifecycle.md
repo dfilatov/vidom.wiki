@@ -23,11 +23,18 @@ The callback will be invoked once after a component has been mounted to the DOM.
 ### onAttrsChange
 ```
 void onAttrsChange(
-    Object prevAttrs,
+    Object prevAttrs
+)
+```
+The callback will be invoked each time when component's attrs are changed and this component is going to perform rerender.
+
+### onChildrenChange
+```
+void onChildrenChange(
     Any prevChildren
 )
 ```
-The callback will be invoked each time when component attrs are changed and component is going to perform rerender.
+The callback will be invoked each time when component's children are changed and this component is going to perform rerender.
 
 ### shouldUpdate
 ```
