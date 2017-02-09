@@ -42,7 +42,7 @@ import { createComponent, node } from 'vidom';
 
 const MyComponent = vidom.createComponent({
     onRender(attrs) {
-        return node('div').attrs({
+        return node('div').setAttrs({
             className : 'my-component',
             onClick : attrs.onClick
         });
@@ -57,7 +57,7 @@ import { Component, node } from 'vidom';
 
 class MyComponent extends Component {
     onRender(attrs) {
-        return node('div').attrs({
+        return node('div').setAttrs({
             className : 'my-component',
             onClick : attrs.onClick
         });
@@ -84,7 +84,7 @@ import { node, mount } from 'vidom';
 
 mount(
     document.getElementById('app-root'),
-    node('div').children('Hello world!'));
+    node('div').setAttrs({ a : 2 }).setChildren('Hello world!'));
 ```
 
 ### unmount
