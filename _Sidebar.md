@@ -6,6 +6,7 @@
   * [[ComponentNode API]]
   * [[FunctionComponentNode API]]
   * [[DOM Events API]]
+  * [[Component properties]]
   * [[Component lifecycle]]
   * [[Component methods]]
   * [[Function component]]
