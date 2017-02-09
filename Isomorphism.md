@@ -11,9 +11,9 @@ const html = renderToString(node(MyApp));
 
 ### In browser
 ```js
-import { node, mountToDom } from 'vidom';
+import { node, mount } from 'vidom';
 
-mountToDom(document.getElementById('my-app-root'), node(MyApp));
+mount(document.getElementById('my-app-root'), node(MyApp));
 ```
 
 #### Note
