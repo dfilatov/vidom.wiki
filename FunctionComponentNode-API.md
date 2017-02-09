@@ -1,16 +1,16 @@
-### attrs
+### setAttrs
 ```
-FunctionComponentNode attrs(
-    Object attributes
+FunctionComponentNode setAttrs(
+    Object attrs
 )
 ```
 
-Sets `attributes` to a node. When this node is mounted to the DOM, attributes will be passed to the corresponding [Function component](./Function-component).
+Sets `attrs` to a node. When this node is mounted to the DOM, `attrs` will be passed to the corresponding [Function component](./Function-component).
 
 ```js
 import { node } from 'vidom';
 
-node(MyFunctionComponent).attrs({
+node(MyFunctionComponent).setAttrs({
     title : 'myFunctionComponent',
     size : 10,
     onSizeChange : function() { ... }
@@ -26,9 +26,9 @@ jsx equivalent:
 />
 ```
 
-### key
+### setKey
 ```
-FunctionComponentNode key(
+FunctionComponentNode setKey(
     String key
 )
 ```
@@ -38,17 +38,17 @@ Sets a `key` to a node.
 ```js
 import { node } from 'vidom';
 
-node('div').children([
-    node(ListItem).key('id1'),
-    node(ListItem).key('id2'),
-    node(ListItem).key('id3')
+node('div').setChildren([
+    node(ListItem).setKey('id1'),
+    node(ListItem).setKey('id2'),
+    node(ListItem).setKey('id3')
 ]);
 ```
 
-### children
+### setChildren
 ```
-FunctionComponentNode children(
-    VNode child | Array<VNode> children | String text
+FunctionComponentNode setChildren(
+    Any children
 )
 ```
 
@@ -57,7 +57,7 @@ Sets `children` to a node.
 ```js
 import { node } from 'vidom';
 
-node(PopupFunction).children([
+node(PopupFunction).setChildren([
     node(InputFunction),
     node(ButtonFunction)
 ]);
