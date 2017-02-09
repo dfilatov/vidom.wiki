@@ -1,8 +1,8 @@
 Fragment node is intented to be used in case you need to render or manipulate multiple nodes without unwanted DOM wrappers.
 
-### key
+### setKey
 ```
-FragmentNode key(
+FragmentNode setKey(
     String key
 )
 ```
@@ -13,8 +13,8 @@ Sets a `key` to a node. It can be used to help Vidom to reconcile child nodes af
 import { node } from 'vidom';
 
 node('table').children([
-    node('fragment').key('header'),
-    node('fragment').key('footer')
+    node('fragment').setKey('header'),
+    node('fragment').setKey('footer')
 ]);
 ```
 
@@ -26,9 +26,9 @@ jsx equivalent:
 </table>
 ```
 
-### children
+### setChildren
 ```
-FragmentNode children(
+FragmentNode setChildren(
     VNode child | Array<VNode> children
 )
 ```
