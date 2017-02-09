@@ -56,7 +56,7 @@ void onUpdate(
 )
 ```
 
-The callback will be invoked each time after a component has updated its DOM.
+The callback will be invoked each time after a component has rerendered. It won't be called after a first rendering.
 
 ### onChildContextRequest
 ```
