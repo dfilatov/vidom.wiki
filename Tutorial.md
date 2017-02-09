@@ -70,7 +70,17 @@ class UserList extends Component {
 
         return (
             <ul>
-                { list.map(user => <UserListItem key={ user.id } user={ user } onRemove={ onRemove }/> }
+                {
+                    list.map(user => {
+                        return (
+                            <UserListItem
+                                key={ user.id }
+                                user={ user }
+                                onRemove={ onRemove }
+                            />
+                        );
+                    })
+                }
             </ul>
         );
     }
