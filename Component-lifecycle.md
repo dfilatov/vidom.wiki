@@ -1,70 +1,51 @@
 Component's lifecycle is represented via various hooks called by Vidom at specific points.
 
-### onDefaultAttrsRequest
-```
-static Object getDefaultAttrs()
-```
-The callback will be invoked once before a first instance of a component has been created.
-
 ### onInit
 ```
-void onInit(
-    Object attrs,
-    Array<VNode> | null children,
-)
+void onInit()
 ```
 
 The callback will be invoked once after a component instance has been created. It's the best place to set initial state via [`setState`](./Component-methods#setstate).
 
 ### onRender
 ```
-VNode onRender(
-    Object attrs,
-    Array<VNode> | null children
-)
+VNode onRender()
 ```
 
 The callback will be invoked when a component should be rendered. It's an essential part of the component lifecycle. It should return a single child node based on `attrs`, `children` and possible internal state of a component. This child node can be either a `TagNode` or another `ComponentNode` with a component that you've defined. This method is supposed to be pure, it should have no side effects. It's allowed to return `null` value, in this case `<noscript/>` tag will be rendered.
 
 ### onMount
 ```
-void onMount(
-    Object attrs,
-    Array<VNode> | null children
-)
+void onMount()
 ```
 The callback will be invoked once after a component has been mounted to the DOM.
 
-### onAttrsReceive
+### onAttrsChange
 ```
-void onAttrsReceive(
-    Object newAttrs,
+void onAttrsChange(
     Object prevAttrs,
-    Array<VNode> | null newChildren,
-    Array<VNode> | null oldChildren
+    Any prevChildren
 )
 ```
-The callback will be invoked each time when a component is receiving new attributes.
+The callback will be invoked each time when component attrs are changed and component is going to perform rerender.
 
 ### shouldUpdate
 ```
 Boolean shouldUpdate(
-    Object newAttrs,
     Object prevAttrs,
-    Array<VNode> | null newChildren,
-    Array<VNode> | null oldChildren
+    Any prevChildren,
+    Object prevState
 )
 ```
-The callback will be invoked each time before a component is going to perform update.
+The callback will be invoked each time before a component is going to perform rerender.
 If it returns `false` a component won't be updated and rerendered.
 
 ### onUpdate
 ```
 void onUpdate(
-    Object newAttrs,
     Object prevAttrs,
-    Array<VNode> | null newChildren,
-    Array<VNode> | null oldChildren
+    Any prevChildren,
+    Object prevState
 )
 ```
 
@@ -72,9 +53,7 @@ The callback will be invoked each time after a component has updated its DOM.
 
 ### onChildContextRequest
 ```
-Object onChildContextRequest(
-    Object attrs
-)
+Object onChildContextRequest()
 ```
 
 The callback will be invoked each time before a component is going to pass its context to children.
