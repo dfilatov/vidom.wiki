@@ -1,16 +1,16 @@
-### attrs
+### setAttrs
 ```
-ComponentNode attrs(
-    Object attributes
+ComponentNode setAttrs(
+    Object attrs
 )
 ```
 
-Sets `attributes` to a node. When this node is mounted to the DOM, attributes will be passed to the corresponding component.
+Sets `attrs` to a node. When this node is mounted to the DOM, `attrs` will be passed to the corresponding component instance.
 
 ```js
 import { node } from 'vidom';
 
-node(MyComponent).attrs({
+node(MyComponent).setAttrs({
     title : 'myComponent',
     size : 10,
     onSizeChange : function() { ... }
@@ -26,9 +26,9 @@ jsx equivalent:
 />
 ```
 
-### key
+### setKey
 ```
-ComponentNode key(
+ComponentNode setKey(
     String key
 )
 ```
@@ -38,10 +38,10 @@ Sets a `key` to a node.
 ```js
 import { node } from 'vidom';
 
-node(List).children([
-    node(ListItem).key('id1'),
-    node(ListItem).key('id2'),
-    node(ListItem).key('id3')
+node(List).setChildren([
+    node(ListItem).setKey('id1'),
+    node(ListItem).setKey('id2'),
+    node(ListItem).setKey('id3')
 ]);
 ```
 
@@ -54,10 +54,10 @@ jsx equivalent:
 </List>
 ```
 
-### children
+### setChildren
 ```
-TagNode children(
-    VNode child | Array<VNode> children | String text
+ComponentNode setChildren(
+    Any children
 )
 ```
 
@@ -66,7 +66,7 @@ Sets `children` to a node.
 ```js
 import { node } from 'vidom';
 
-node(Popup).children([
+node(Popup).setChildren([
     node(Input),
     node(Button)
 ]);
@@ -80,9 +80,9 @@ jsx equivalent:
 </Popup>
 ```
 
-### ref
+### setRef
 ```
-ComponentNode ref(
+ComponentNode setRef(
     Function callback
 )
 ```
@@ -92,7 +92,7 @@ Sets a reference callback to a node. Callback is called two times: with the comp
 ```js
 import { node } from 'vidom';
 
-node(MyComponent).ref(instance => {
+node(MyComponent).setRef(instance => {
    ...
 });
 ```
