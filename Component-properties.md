@@ -1,4 +1,7 @@
 ## Instance properties
+
+All of instance properties are readonly and mustn't be modified directly.
+
 ### attrs
 ```
 Object attrs
@@ -15,7 +18,7 @@ Represents the current children of the component's instance.
 ```
 Object state
 ```
-Represents the current state of the component's instance.
+Represents the current state of the component's instance. State can be modified via [`setState`](./Component-methods#setstate) method.
 
 ### context
 ```
