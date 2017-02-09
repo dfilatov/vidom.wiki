@@ -14,7 +14,7 @@ Just use fragment.
 ```js
 class MyComponent extends Component {
     onRender() {
-        return node('fragment').children([
+        return node('fragment').setChildren([
             node(InnerComponent1),
             node(InnerComponent2)
         ]);
@@ -48,7 +48,7 @@ class MyComponent extends Component {
 ### How to set the value of `<textarea>`?
 Vidom supports the only way to set the value of `<textarea>` — via `value` attribute. Don't try to set the value using children.
 ```js
-node('textarea').attrs({ value : 'content of textarea' });
+node('textarea').setAttrs({ value : 'content of textarea' });
 ```
 in JSX:
 ```jsx
@@ -57,9 +57,9 @@ in JSX:
 ### How to set the value of `<select>`?
 Vidom supports the only way to set the value of `<select>` — via `value` attribute. Don't try to use `selectedIndex` attribute or set `selected` attribute of `<option>`.
 ```js
-node('select').attrs({ value : 2 }).children([
-    node('option').attrs({ value : 1 }),
-    node('option').attrs({ value : 2 }) // this option will be selected
+node('select').setAttrs({ value : 2 }).setChildren([
+    node('option').setAttrs({ value : 1 }),
+    node('option').setAttrs({ value : 2 }) // this option will be selected
 ]);
 ```
 in JSX:
@@ -74,11 +74,11 @@ Just set `multiple` attribute to `true` and use an array in `value` attribute.
 
 ```js
 node('select')
-    .attrs({ multiple : true, value : ['2', '3'] })
-    .children([
-        node('option').attrs({ value : '1' }),
-        node('option').attrs({ value : '2' }), // this option will be selected
-        node('option').attrs({ value : '3' }) // this option will be selected
+    .setAttrs({ multiple : true, value : ['2', '3'] })
+    .setChildren([
+        node('option').setAttrs({ value : '1' }),
+        node('option').setAttrs({ value : '2' }), // this option will be selected
+        node('option').setAttrs({ value : '3' }) // this option will be selected
     ]);
 ```
 in JSX:
@@ -94,17 +94,17 @@ Use second argument of `onChange` handler.
 
 ```js
 node('select')
-    .attrs({
+    .setAttrs({
         multiple : true,
         value : ['2', '3'],
         onChange : (e, value) => {
             console.log(value);
         }
     })
-    .children([
-        node('option').attrs({ value : '1' }),
-        node('option').attrs({ value : '2' }),
-        node('option').attrs({ value : '3' })
+    .setChildren([
+        node('option').setAttrs({ value : '1' }),
+        node('option').setAttrs({ value : '2' }),
+        node('option').setAttrs({ value : '3' })
     ]);
 ```
 in JSX:
@@ -120,7 +120,7 @@ in JSX:
 Use `html` method of `TagNode`.
 
 ```js
-node('div').html('<p class="para">some text<br/>another text</p>');
+node('div').setHtml('<p class="para">some text<br/>another text</p>');
 ```
 in JSX:
 ```jsx
@@ -132,12 +132,12 @@ Just specify corresponding namespace in `<svg>`/`<math>` element.
 
 ```js
 node('svg')
-    .ns('http://www.w3.org/2000/svg')
-    .children([
-        node('path').attrs({ fill : '#fc0', d : 'M3 19h14v19h-14z' }),
-        node('path').attrs({ fill : '#e4b702', d : 'M17 19h18v19h-18z' }),
-        node('path').attrs({ fill : '#333', d : 'M13 7v12h25l-12-12h-13z' }),
-        node('path').attrs({ fill : '#666', d : 'M12 7l-12 12h14l12-12h-14z' })
+    .setNs('http://www.w3.org/2000/svg')
+    .setChildren([
+        node('path').setAttrs({ fill : '#fc0', d : 'M3 19h14v19h-14z' }),
+        node('path').setAttrs({ fill : '#e4b702', d : 'M17 19h18v19h-18z' }),
+        node('path').setAttrs({ fill : '#333', d : 'M13 7v12h25l-12-12h-13z' }),
+        node('path').setAttrs({ fill : '#666', d : 'M12 7l-12 12h14l12-12h-14z' })
     ]);
 ```
 in JSX:
@@ -160,11 +160,11 @@ let inputDomNode;
 mount(
     document.body,
     node('div')
-        .attrs({ className : 'input' })
-        .children(
+        .setAttrs({ className : 'input' })
+        .setChildren(
             node('input')
-                .ref(domNode => { inputDomNode = domNode; })
-                .attrs({ className : 'input__control' })),
+                .setRef(domNode => { inputDomNode = domNode; })
+                .setAttrs({ className : 'input__control' })),
     () => {
         inputDomNode.focus();
     });
@@ -185,7 +185,7 @@ mount(
     });
 ```
 ### How to switch Vidom to production mode?
-By default Vidom works in dev mode. To switch Vidom to production mode, set the environment variable `NODE_ENV` to `production` during your build step. It's also recommended to use such tools as [envify](https://github.com/hughsk/envify) and [UglifyJS](https://github.com/mishoo/UglifyJS2) to completely eliminate the extra code presented in dev mode.
+By default Vidom works in dev mode. It has a lot of checks to help developers avoid common mistakes. But they may affect performance of your applications. For this reason Vidom has production mode without those checks. To switch Vidom to production mode, set the environment variable `NODE_ENV` to `production` during your build step. It's also recommended to use such tools as [envify](https://github.com/hughsk/envify) and [UglifyJS](https://github.com/mishoo/UglifyJS2) to completely eliminate the extra code presented in dev mode.
 
 If you're using CDN, just switch script source to the minified version:
 ```html
