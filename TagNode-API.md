@@ -78,7 +78,7 @@ jsx equivalent:
 <svg ns="http://www.w3.org/2000/svg"/>
 ```
 
-### children
+### setChildren
 ```
 TagNode setChildren(
     VNode child | Array<VNode> children | String text
