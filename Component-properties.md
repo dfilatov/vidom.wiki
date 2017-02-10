@@ -1,6 +1,6 @@
 ## Instance properties
 
-All of instance properties are readonly and mustn't be modified directly.
+All of instance's properties are readonly and mustn't be modified directly.
 
 ### attrs
 ```
