@@ -51,7 +51,7 @@ const MyComponent = vidom.createComponent({
 ```
 
 ### Component
-The base class for vidom components to define them via ES2015 classes.
+The base class for vidom components. Required to declare components using ES2015 classes.
 ```js
 import { Component, node } from 'vidom';
 
@@ -75,10 +75,10 @@ void mount(
 )
 ```
 
-Mounts a virtual `node` to a `domNode`. A callback `cb` will be invoked after a virtual tree has been mounted to the DOM. There're three possible variants what Vidom will do:
-  * If there's no any mounted virtual tree and `domNode` is empty. Vidom will just render a new DOM tree.
-  * If there's another mounted virtual tree already. Vidom will apply corresponding patch to the DOM.
-  * If there's no any mounted virtual tree and `domNode` isn't empty. Vidom will try to adopt the existing DOM tree to the mounted virtual one. In such cases you have to ensure that the virtual tree fully matches existing DOM.
+Mounts the virtual `node` to the `domNode`. The `cb` callback will be invoked once the resulting virtual tree has been mounted to the DOM. There are three possible cases for Vidom:
+  * If there is no mounted virtual tree and `domNode` is empty: Vidom will render a new DOM tree.
+  * If there is another mounted virtual tree already. Vidom will apply corresponding patch to the DOM.
+  * If there is no mounted virtual tree and `domNode` isn't empty. Vidom will try to adopt the existing DOM tree to the mounted virtual one. In those cases you need to make sure that your virtual tree fully matches the existing DOM structure.
 ```js
 import { node, mount } from 'vidom';
 
@@ -95,7 +95,7 @@ void unmount(
 )
 ```
 
-Unmounts a virtual tree from a `domNode`. A callback `cb` will be invoked after a virtual tree has been unmounted from the DOM. If there's no mounted virtual tree nothing will happen.
+Unmounts a virtual tree from the specified `domNode`. The `cb` callback will be invoked once the virtual tree has been unmounted from the DOM. If there's no virtual tree on the `domNode` nothing will happen.
 ```js
 import { unmount } from 'vidom';
 
@@ -109,7 +109,7 @@ String renderToString(
 )
 ```
 
-Renders a virtual `node` to the plain string. It can be used in isomorphic applications to render markup on server and then use it on client to adopt to a virtual tree.
+Renders the specified virtual `node` into the plain string. It can be useful in isomorphic applications in order to render markup on the server and then use it on the client to adopt HTML to the virtual tree.
 ```js
 import { node, renderToString } from 'vidom';
 
