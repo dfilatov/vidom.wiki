@@ -117,7 +117,7 @@ in JSX:
 ```
 
 ### How to set arbitrary html coming from another system?
-Use `html` method of `TagNode`.
+Use `setHtml` method of `TagNode`.
 
 ```js
 node('div').setHtml('<p class="para">some text<br/>another text</p>');
