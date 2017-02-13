@@ -78,7 +78,8 @@ void mount(
 Mounts the virtual `node` to the `domNode`. The `cb` callback will be invoked once the resulting virtual tree has been mounted to the DOM. There are three possible cases for Vidom:
   * If there is no mounted virtual tree and `domNode` is empty: Vidom will render a new DOM tree.
   * If there is another mounted virtual tree already. Vidom will apply corresponding patch to the DOM.
-  * If there is no mounted virtual tree and `domNode` isn't empty. Vidom will try to adopt the existing DOM tree to the mounted virtual one. In those cases you need to make sure that your virtual tree fully matches the existing DOM structure. Also you may specify `context` which will we available in all inner components.
+  * If there is no mounted virtual tree and `domNode` isn't empty. Vidom will try to adopt the existing DOM tree to the mounted virtual one. In those cases you need to make sure that your virtual tree fully matches the existing DOM structure.
+Also you may specify `context` which will we available in all inner components.
 ```js
 import { node, mount } from 'vidom';
 
