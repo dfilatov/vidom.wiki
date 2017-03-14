@@ -26,7 +26,7 @@ void onAttrsChange(
     Object prevAttrs
 )
 ```
-The callback will be invoked each time when component's attrs are changed and this component is going to perform rerender.
+The callback will be invoked each time when component's attrs have changed and this component is going to perform rerender.
 
 ### onChildrenChange
 ```
@@ -34,14 +34,23 @@ void onChildrenChange(
     Any prevChildren
 )
 ```
-The callback will be invoked each time when component's children are changed and this component is going to perform rerender.
+The callback will be invoked each time when component's children have changed and this component is going to perform rerender.
+
+### onContextChange
+```
+void onContextChange(
+    Object prevContext
+)
+```
+The callback will be invoked each time when component's context has changed and this component is going to perform rerender.
 
 ### shouldUpdate
 ```
 Boolean shouldUpdate(
     Object prevAttrs,
     Any prevChildren,
-    Object prevState
+    Object prevState,
+    Object prevContext
 )
 ```
 The callback will be invoked each time before a component is going to perform rerender.
