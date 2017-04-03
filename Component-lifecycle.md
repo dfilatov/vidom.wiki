@@ -26,7 +26,7 @@ void onAttrsReceive(
     Object prevAttrs
 )
 ```
-The callback will be invoked each time when component's attrs have received from parent component and this component is going to perform rerender.
+The callback will be invoked each time when component's attrs have received from a parent component and this component is going to perform rerender.
 
 ### onChildrenReceive
 ```
@@ -34,7 +34,7 @@ void onChildrenReceive(
     Any prevChildren
 )
 ```
-The callback will be invoked each time when component's children have received from parent component and this component is going to perform rerender.
+The callback will be invoked each time when component's children have received from a parent component and this component is going to perform rerender.
 
 ### onContextReceive
 ```
@@ -42,7 +42,7 @@ void onContextChange(
     Object prevContext
 )
 ```
-The callback will be invoked each time when component's context has received from parent component and this component is going to perform rerender.
+The callback will be invoked each time when component's context has received from a parent component and this component is going to perform rerender.
 
 ### shouldRerender
 ```
