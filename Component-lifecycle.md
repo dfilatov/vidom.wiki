@@ -20,13 +20,13 @@ void onMount()
 ```
 The callback will be invoked once after a component has been rendered first time and mounted to the DOM.
 
-### onAttrsChange
+### onAttrsReceive
 ```
-void onAttrsChange(
+void onAttrsReceive(
     Object prevAttrs
 )
 ```
-The callback will be invoked each time when component's attrs have changed and this component is going to perform rerender.
+The callback will be invoked each time when component's attrs have passed from parent component and this component is going to perform rerender.
 
 ### onChildrenChange
 ```
@@ -34,7 +34,7 @@ void onChildrenChange(
     Any prevChildren
 )
 ```
-The callback will be invoked each time when component's children have changed and this component is going to perform rerender.
+The callback will be invoked each time when component's children have passed from parent component and this component is going to perform rerender.
 
 ### onContextChange
 ```
@@ -42,9 +42,9 @@ void onContextChange(
     Object prevContext
 )
 ```
-The callback will be invoked each time when component's context has changed and this component is going to perform rerender.
+The callback will be invoked each time when component's context has passed from parent component and this component is going to perform rerender.
 
-### shouldUpdate
+### shouldRerender
 ```
 Boolean shouldUpdate(
     Object prevAttrs,
