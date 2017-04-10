@@ -162,3 +162,10 @@ jsx equivalent:
 ```jsx
 <div ref={ domNode => { ... } }/>
 ```
+
+### clone
+```
+TagNode clone()
+```
+
+Clones a node.
