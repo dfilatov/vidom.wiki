@@ -71,3 +71,10 @@ jsx equivalent:
     <ButtonFunction/>
 </Popup>
 ```
+
+### clone
+```
+FunctionComponentNode clone()
+```
+
+Clones a node.
