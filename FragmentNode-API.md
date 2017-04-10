@@ -51,3 +51,10 @@ jsx equivalent:
     <tr/>
 </fragment>
 ```
+
+### clone
+```
+FragmentNode clone()
+```
+
+Clones a node.
