@@ -101,3 +101,10 @@ jsx equivalent:
 ```jsx
 <MyComponent ref={ instance => { ... } }/>
 ```
+
+### clone
+```
+ComponentNode clone()
+```
+
+Clones a node.
