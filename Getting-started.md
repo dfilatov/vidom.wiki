@@ -15,7 +15,7 @@ If you're using npm, you can install Vidom via:
 npm install vidom
 ```
 ## Usage
-### Pre-build bundle
+### Pre-built bundle
 Just use global `vidom`.
 
 ### In CommonJs
