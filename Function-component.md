@@ -25,3 +25,10 @@ class Hello extends Component() {
     }
 }
 ```
+
+It is possible to specify default attributes for function components using `defaultAttrs` property:
+```js
+Hello.defaultAttrs = {
+    name : 'world'
+};
+```
