@@ -6,7 +6,7 @@ VNode node(
 ```
 
 Creates a virtual node with the given `tag`, the custom `component` or the custom lightweight `functionComponent`.
-`tag` can also take two special values: `'fragment'` and `'text'` to create `FragmentNode` and `TextNode` respectively.
+`tag` can also take two special values: `'fragment'` and `'plaintext'` to create `FragmentNode` and `TextNode` respectively.
 ```js
 import { node } from 'vidom';
 import MyComponent from './MyComponent';
