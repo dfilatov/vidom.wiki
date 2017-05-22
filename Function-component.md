@@ -14,7 +14,7 @@ is an equivalent of:
 ```js
 import { Component } from 'vidom';
 
-class Hello extends Component() {
+class Hello extends Component {
     onRender() {
         return (
             <div class="Hello">
