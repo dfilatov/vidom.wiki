@@ -97,7 +97,7 @@ void unmount(
 )
 ```
 
-Unmounts a virtual tree from the specified `domNode`. The `cb` callback will be invoked once the virtual tree has been unmounted from the DOM. If there's no virtual tree on the `domNode` nothing will happen.
+Unmounts a virtual tree from the specified `domNode`. The `cb` callback will be invoked once the virtual tree has been unmounted from the DOM. If there's no any virtual tree on the `domNode` then nothing will happen.
 ```js
 import { unmount } from 'vidom';
 
@@ -111,7 +111,7 @@ String renderToString(
 )
 ```
 
-Renders the specified virtual `node` into the plain string. It can be useful in isomorphic applications in order to render markup on the server and then use it on the client to adopt HTML to the virtual tree.
+Renders the specified virtual `node` into a plain string. It can be useful in isomorphic applications in order to render markup on the server and then use it on the client to adopt HTML to the virtual tree.
 ```js
 import { node, renderToString } from 'vidom';
 
