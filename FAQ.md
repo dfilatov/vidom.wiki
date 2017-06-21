@@ -189,9 +189,9 @@ By default Vidom works in dev mode. It has a lot of checks to help developers av
 
 If you're using CDN, just switch script source to the minified version:
 ```html
-<script src="https://cdnjs.cloudflare.com/ajax/libs/vidom/0.9.11/vidom.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vidom/0.9.13/vidom.min.js"></script>
 ```
 or
 ```html
-<script src="https://unpkg.com/vidom@0.9.11/dist/vidom.min.js"></script>
+<script src="https://unpkg.com/vidom@0.9.13/dist/vidom.min.js"></script>
 ```
