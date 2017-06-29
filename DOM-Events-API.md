@@ -12,6 +12,8 @@ in JSX:
 
 Supported DOM events:
   * onAnimationEnd
+  * onAnimationIteration
+  * onAnimationStart
   * onBlur
   * onCanPlay
   * onCanPlayThrough
@@ -66,6 +68,7 @@ Supported DOM events:
   * onTouchEnd
   * onTouchMove
   * onTouchStart
+  * onTransitionEnd
   * onVolumeChange
   * onWaiting
   * onWheel
