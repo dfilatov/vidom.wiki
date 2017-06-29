@@ -11,6 +11,7 @@ in JSX:
 ```
 
 Supported DOM events:
+  * onAnimationEnd
   * onBlur
   * onCanPlay
   * onCanPlayThrough
