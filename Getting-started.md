@@ -1,11 +1,11 @@
 ## Installation
 The easiest way to get Vidom is to include pre-built bundle from CDN:
 ```html
-<script src="https://cdnjs.cloudflare.com/ajax/libs/vidom/0.9.17/vidom.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vidom/0.9.19/vidom.js"></script>
 ```
 or
 ```html
-<script src="https://unpkg.com/vidom@0.9.17/dist/vidom.js"></script>
+<script src="https://unpkg.com/vidom@0.9.19/dist/vidom.js"></script>
 ```
 It injects `vidom` global into your environment.
 
