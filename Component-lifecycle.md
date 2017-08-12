@@ -61,11 +61,12 @@ If it returns `false` a component won't be updated and rerendered.
 void onUpdate(
     Object prevAttrs,
     Any prevChildren,
-    Object prevState
+    Object prevState,
+    Object prevContext
 )
 ```
 
-The callback will be invoked each time after a component has rerendered. It won't be called after a first rendering.
+The callback will be invoked each time after a component has rerendered. It won't be called after an initial rendering.
 
 ### onChildContextRequest
 ```
