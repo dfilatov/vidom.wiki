@@ -46,7 +46,7 @@ The callback will be invoked each time when component's context has received fro
 
 ### shouldRerender
 ```
-Boolean shouldUpdate(
+Boolean shouldRerender(
     Object prevAttrs,
     Any prevChildren,
     Object prevState,
