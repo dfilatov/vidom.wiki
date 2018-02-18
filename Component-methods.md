@@ -4,7 +4,7 @@ void setState(
     Object state
 )
 ```
-Sets the current state and schedules updating (except cases of calling it inside `onInit` ans `onChange` lifecycle methods) of a component. The given state will be merged with the current state.
+Sets the current state and schedules updating (except cases of calling it inside `onInit` and `onChange` lifecycle methods) of a component. The given state will be merged with the current state.
 
 ### isMounted
 ```
