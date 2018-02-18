@@ -2,18 +2,18 @@ With vidom you can build isomorphic applications. You're able to render HTML mar
 
 ### On server
 ```js
-import { node, renderToString } from 'vidom';
+import { renderToString } from 'vidom';
 
-const html = renderToString(node(MyApp));
+const html = renderToString(<MyApp/>);
 
 // insert given html into <div id="my-app-root"></div>
 ```
 
 ### In browser
 ```js
-import { node, mount } from 'vidom';
+import { mount } from 'vidom';
 
-mount(document.getElementById('my-app-root'), node(MyApp));
+mount(document.getElementById('my-app-root'), <MyApp/>);
 ```
 
 #### Note
