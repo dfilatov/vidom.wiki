@@ -4,7 +4,7 @@ void setState(
     Object state
 )
 ```
-Updates the current state and schedules rerender (except case of call it inside `onInit` lifecycle method) of a component. The given state will be merged with the current state.
+Sets the current state and schedules updating (except cases of calling it inside `onInit` ans `onChange` lifecycle methods) of a component. The given state will be merged with the current state.
 
 ### isMounted
 ```
@@ -14,8 +14,6 @@ Returns whether a component is mounted to the DOM.
 
 ### update
 ```
-void update(
-    [Function cb]
-)
+void update()
 ```
-Schedules rerender of a component.
+Schedules update of a component.
