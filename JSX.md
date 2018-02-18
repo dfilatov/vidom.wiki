@@ -19,6 +19,6 @@ browserify -t [ babelify --plugins vidom-jsx ] script.js
 webpack.config.js:
 ```js
 loaders: [
-    { test : /\.js$/, loaders : ['babel?plugins=vidom-jsx'] }
+    { test : /\.jsx$/, loaders : ['babel?plugins=vidom-jsx'] }
 ]
 ```
