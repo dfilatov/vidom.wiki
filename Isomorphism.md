@@ -6,14 +6,14 @@ import { renderToString } from 'vidom';
 
 const html = renderToString(<MyApp/>);
 
-// insert given html into <div id="my-app-root"></div>
+// then insert given html into <div id="root"></div>
 ```
 
 ### In browser
 ```js
 import { mount } from 'vidom';
 
-mount(document.getElementById('my-app-root'), <MyApp/>);
+mount(document.getElementById('root'), <MyApp/>);
 ```
 
 #### Note
