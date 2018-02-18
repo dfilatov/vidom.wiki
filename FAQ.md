@@ -10,18 +10,20 @@
   * [How to switch Vidom to production mode?](#how-to-switch-vidom-to-production-mode)
 
 ### How to return multiple children without unwanted wrapper from `onRender`?
-Just use fragment.
-```js
+Just return an array
+
+```jsx
 class MyComponent extends Component {
     onRender() {
-        return node('fragment').setChildren([
-            node(InnerComponent1),
-            node(InnerComponent2)
-        ]);
+        return [
+            <InnerComponent1/>,
+            <InnerComponent2/>
+        ];
     }
 }
 ```
-in JSX:
+or use `<fragment>`.
+
 ```jsx
 class MyComponent extends Component {
     onRender() {
@@ -37,6 +39,7 @@ class MyComponent extends Component {
 
 ### How to set the initial state of component?
 Call [`setState`](./Component-methods#setstate) inside [`onInit`](./Component-lifecycle#oninit) lifecycle method.
+
 ```js
 class MyComponent extends Component {
     onInit() {
@@ -47,22 +50,12 @@ class MyComponent extends Component {
 
 ### How to set the value of `<textarea>`?
 Vidom supports the only way to set the value of `<textarea>` — via `value` attribute. Don't try to set the value using children.
-```js
-node('textarea').setAttrs({ value : 'content of textarea' });
-```
-in JSX:
 ```jsx
 <textarea value="content of textarea"/>
 ```
 ### How to set the value of `<select>`?
 Vidom supports the only way to set the value of `<select>` — via `value` attribute. Don't try to use `selectedIndex` attribute or set `selected` attribute of `<option>`.
-```js
-node('select').setAttrs({ value : 2 }).setChildren([
-    node('option').setAttrs({ value : 1 }),
-    node('option').setAttrs({ value : 2 }) // this option will be selected
-]);
-```
-in JSX:
+
 ```jsx
 <select value="2">
     <option value="1"/>
@@ -72,16 +65,6 @@ in JSX:
 ### How to set the value of multi-value `<select>`?
 Just set `multiple` attribute to `true` and use an array in `value` attribute.
 
-```js
-node('select')
-    .setAttrs({ multiple : true, value : ['2', '3'] })
-    .setChildren([
-        node('option').setAttrs({ value : '1' }),
-        node('option').setAttrs({ value : '2' }), // this option will be selected
-        node('option').setAttrs({ value : '3' }) // this option will be selected
-    ]);
-```
-in JSX:
 ```jsx
 <select multiple value={ ['2', '3'] }>
     <option value="1"/>
@@ -92,22 +75,6 @@ in JSX:
 ### How to get updated value of multi-value `<select>` inside `onChange` handler?
 Use second argument of `onChange` handler.
 
-```js
-node('select')
-    .setAttrs({
-        multiple : true,
-        value : ['2', '3'],
-        onChange : (e, value) => {
-            console.log(value);
-        }
-    })
-    .setChildren([
-        node('option').setAttrs({ value : '1' }),
-        node('option').setAttrs({ value : '2' }),
-        node('option').setAttrs({ value : '3' })
-    ]);
-```
-in JSX:
 ```jsx
 <select multiple value={ ['2', '3'] } onChange={ (e, value) => { console.log(value); } }>
     <option value="1"/>
@@ -117,32 +84,17 @@ in JSX:
 ```
 
 ### How to set arbitrary html coming from another system?
-Use `setHtml` method of `TagNode`.
+Use `html` property.
 
-```js
-node('div').setHtml('<p class="para">some text<br/>another text</p>');
-```
-in JSX:
 ```jsx
 <div html={ '<p class="para">some text<br/>another text</p>' }/>
 ```
 
 ### How to use SVG, MathML?
-Just specify corresponding namespace in `<svg>`/`<math>` element.
+Just use it, Vidom automatically adds necessary namespaces.
 
-```js
-node('svg')
-    .setNs('http://www.w3.org/2000/svg')
-    .setChildren([
-        node('path').setAttrs({ fill : '#fc0', d : 'M3 19h14v19h-14z' }),
-        node('path').setAttrs({ fill : '#e4b702', d : 'M17 19h18v19h-18z' }),
-        node('path').setAttrs({ fill : '#333', d : 'M13 7v12h25l-12-12h-13z' }),
-        node('path').setAttrs({ fill : '#666', d : 'M12 7l-12 12h14l12-12h-14z' })
-    ]);
-```
-in JSX:
 ```jsx
-<svg xmlns="http://www.w3.org/2000/svg">
+<svg>
     <path fill="#fc0" d="M3 19h14v19h-14z"/>
     <path fill="#e4b702" d="M17 19h18v19h-18z"/>
     <path fill="#333" d="M13 7v12h25l-12-12h-13z"/>
@@ -152,24 +104,7 @@ in JSX:
 
 ### How to get underlying dom node?
 Use referencies.
-```js
-import { node, mount } from 'vidom';
 
-let inputDomNode;
-
-mount(
-    document.body,
-    node('div')
-        .setAttrs({ className : 'input' })
-        .setChildren(
-            node('input')
-                .setRef(domNode => { inputDomNode = domNode; })
-                .setAttrs({ className : 'input__control' })),
-    () => {
-        inputDomNode.focus();
-    });
-```
-in JSX:
 ```jsx
 import { mount } from 'vidom';
 
@@ -189,9 +124,9 @@ By default Vidom works in dev mode. It has a lot of checks to help developers av
 
 If you're using CDN, just switch script source to the minified version:
 ```html
-<script src="https://cdnjs.cloudflare.com/ajax/libs/vidom/0.9.24/vidom.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vidom/0.10.0/vidom.min.js"></script>
 ```
 or
 ```html
-<script src="https://unpkg.com/vidom@0.9.24/dist/vidom.min.js"></script>
+<script src="https://unpkg.com/vidom@0.10.0/dist/vidom.min.js"></script>
 ```
