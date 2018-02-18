@@ -17,4 +17,4 @@ mount(document.getElementById('my-app-root'), <MyApp/>);
 ```
 
 #### Note
-Be careful, Vidom uses naive approach that a passed virtual tree corresponds existing DOM tree.
+Be careful, Vidom uses naive approach that a passed virtual tree corresponds to existing DOM tree.
