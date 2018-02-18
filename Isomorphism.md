@@ -1,7 +1,7 @@
 With vidom you can build isomorphic applications. You're able to render HTML markup on server and then reuse it on client using the same code.
 
 ### On server
-```js
+```jsx
 import { renderToString } from 'vidom';
 
 const html = renderToString(<MyApp/>);
@@ -10,7 +10,7 @@ const html = renderToString(<MyApp/>);
 ```
 
 ### In browser
-```js
+```jsx
 import { mount } from 'vidom';
 
 mount(document.getElementById('root'), <MyApp/>);
