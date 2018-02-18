@@ -14,6 +14,9 @@ If you're using npm, you can install Vidom via:
 ```
 npm install vidom
 ```
+
+It's highly recommended to [install corresponding babel plugin](./jsx) to use jsx instead of raw api.
+
 ## Usage
 ### Pre-built bundle
 Just use global `vidom`.
