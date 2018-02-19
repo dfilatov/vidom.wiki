@@ -1,8 +1,6 @@
 You can subscribe to the DOM events just passing corresponding attributes to a virtual node. 
 
-```
-in JSX:
-```xml
+```jsx
 <div onClick={ function() { ... } }>
 ```
 
