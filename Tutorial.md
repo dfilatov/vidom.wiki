@@ -8,7 +8,7 @@ App
 `-- NewUser
 ```
 
-Then let's import required methods from vidom module.
+Then let's import required parts from vidom module.
 ```js
 import { Component, mount } from 'vidom';
 ```
