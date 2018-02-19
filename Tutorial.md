@@ -10,7 +10,7 @@ App
 
 Then let's import required methods from vidom module.
 ```js
-import { node, Component, mount } from 'vidom';
+import { Component, mount } from 'vidom';
 ```
 
 ### App
@@ -118,17 +118,17 @@ class NewUser extends Component {
             <input
                 placeholder="enter new login"
                 value={ login }
-                onChange={ e => this.onChange(e) }
-                onKeyUp={ e => this.onKeyUp(e) }
+                onChange={ e => this.onInputChange(e) }
+                onKeyUp={ e => this.onInputKeyUp(e) }
             />
         );
     }
 
-    onChange(e) {
+    onInputChange(e) {
         this.setState({ login : e.target.value });
     }
 
-    onKeyUp(e) {
+    onInputKeyUp(e) {
         if(e.nativeEvent.keyCode === 13) {
             const value = e.target.value.trim();
 
