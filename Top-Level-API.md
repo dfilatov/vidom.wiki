@@ -1,33 +1,3 @@
-### node
-```
-VNode node(
-    String tag | Component component | Function functionComponent
-)
-```
-
-Creates a virtual node with the given `tag`, the custom `component` or the custom lightweight `functionComponent`.
-`tag` can also take two special values: `'fragment'` and `'plaintext'` to create `FragmentNode` and `TextNode` respectively.
-```js
-import { node } from 'vidom';
-import MyComponent from './MyComponent';
-import MyFunctionComponent from './MyFunctionComponent';
-
-// TagNode
-const tagNode = node('div');
-
-// ComponentNode
-const componentNode = node(MyComponent);
-
-// FunctionComponentNode
-const functionComponentNode = node(MyFunctionComponent);
-
-// FragmentNode
-const fragmentNode = node('fragment');
-
-// TextNode
-const textNode = node('text');
-```
-
 ### createComponent
 ```
 Component createComponent(
@@ -82,11 +52,11 @@ Mounts the virtual `node` to the `domNode`. The `cb` callback will be invoked on
 
 Also you may specify `context` which will we available in all inner components.
 ```js
-import { node, mount } from 'vidom';
+import { mount } from 'vidom';
 
 mount(
     document.getElementById('app-root'),
-    node('div').setAttrs({ a : 2 }).setChildren('Hello world!'));
+    <div class="app">Hello world!</div>);
 ```
 
 ### unmount
@@ -113,7 +83,7 @@ String renderToString(
 
 Renders the specified virtual `node` into a plain string. It can be useful in isomorphic applications in order to render markup on the server and then use it on the client to adopt HTML to the virtual tree.
 ```js
-import { node, renderToString } from 'vidom';
+import { renderToString } from 'vidom';
 
-const str = renderToString(node('div'));
+const str = renderToString(<div class="app">Hello world!</div>);
 ```
