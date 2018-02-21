@@ -7,7 +7,7 @@ Component createComponent(
 ```
 
 Creates a component class.
-```js
+```jsx
 import { createComponent } from 'vidom';
 
 const MyComponent = createComponent({
@@ -23,7 +23,7 @@ const MyComponent = createComponent({
 
 ### Component
 The base class for vidom components. Required to declare components using ES6 classes.
-```js
+```jsx
 import { Component } from 'vidom';
 
 class MyComponent extends Component {
@@ -53,7 +53,7 @@ Mounts the virtual `node` to the `domNode`. The `cb` callback will be invoked on
   * If there is no mounted virtual tree and `domNode` isn't empty. Vidom will try to adopt the existing DOM tree to the mounted virtual one. In those cases you need to make sure that your virtual tree fully matches the existing DOM structure.
 
 Also you may specify `context` which will we available in all inner components.
-```js
+```jsx
 import { mount } from 'vidom';
 
 mount(
@@ -84,7 +84,7 @@ String renderToString(
 ```
 
 Renders the specified virtual `node` into a plain string. It can be useful in isomorphic applications in order to render markup on the server and then use it on the client to adopt HTML to the virtual tree.
-```js
+```jsx
 import { renderToString } from 'vidom';
 
 const str = renderToString(<div class="app">Hello world!</div>);
