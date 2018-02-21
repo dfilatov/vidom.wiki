@@ -8,29 +8,31 @@ Component createComponent(
 
 Creates a component class.
 ```js
-import { createComponent, node } from 'vidom';
+import { createComponent } from 'vidom';
 
-const MyComponent = vidom.createComponent({
-    onRender(attrs) {
-        return node('div').setAttrs({
-            className : 'my-component',
-            onClick : attrs.onClick
-        });
+const MyComponent = createComponent({
+    onRender() {
+        return (
+            <div class="my-component" onClick={ this.attrs.onClick }>
+                click me!
+            </div>
+        );
     }
 });
 ```
 
 ### Component
-The base class for vidom components. Required to declare components using ES2015 classes.
+The base class for vidom components. Required to declare components using ES6 classes.
 ```js
-import { Component, node } from 'vidom';
+import { Component } from 'vidom';
 
 class MyComponent extends Component {
-    onRender(attrs) {
-        return node('div').setAttrs({
-            className : 'my-component',
-            onClick : attrs.onClick
-        });
+    onRender() {
+        return (
+            <div class="my-component" onClick={ this.attrs.onClick }>
+                click me!
+            </div>
+        );
     }
 }
 ```
