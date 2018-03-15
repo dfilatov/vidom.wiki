@@ -89,3 +89,21 @@ import { renderToString } from 'vidom';
 
 const str = renderToString(<div class="app">Hello world!</div>);
 ```
+
+### toElem
+```
+VElement toElem(
+    VNode node
+)
+```
+
+Converts the specified virtual `node` to a virtual element.
+
+### toElems
+```
+VElement[] toElem(
+    VNode node
+)
+```
+
+Converts the specified virtual `node` to an array of virtual elements.
