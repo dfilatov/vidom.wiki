@@ -30,6 +30,7 @@ Supported DOM events:
   * onEnded
   * onError
   * onFocus
+  * onGotPointerCapture
   * onInput
   * onKeyDown
   * onKeyPress
@@ -38,6 +39,7 @@ Supported DOM events:
   * onLoadedData
   * onLoadedMetadata
   * onLoadStart
+  * onLostPointerCapture
   * onMouseDown
   * onMouseEnter
   * onMouseLeave
@@ -49,6 +51,14 @@ Supported DOM events:
   * onPause
   * onPlay
   * onPlaying
+  * onPointerCancel
+  * onPointerDown
+  * onPointerEnter
+  * onPointerLeave
+  * onPointerMove
+  * onPointerOut
+  * onPointerOver
+  * onPointerUp
   * onProgress
   * onRateChange
   * onScroll
