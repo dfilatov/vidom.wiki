@@ -76,13 +76,3 @@ Supported DOM events:
   * onVolumeChange
   * onWaiting
   * onWheel
-
-The event handlers will get instances of `SyntheticEvent` with the following properties and methods:
-* `String` type
-* `EventTarget` target
-* `Event` nativeEvent
-* `void` stopPropagation()
-* `Boolean` isPropagationStopped()
-* `void` preventDefault()
-* `Boolean` isDefaultPrevented()
-* `void` persist()
