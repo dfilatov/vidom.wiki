@@ -124,5 +124,5 @@ By default Vidom works in dev mode. It has a lot of checks to help developers av
 
 If you're using CDN, just switch script source to the minified version:
 ```html
-<script src="https://unpkg.com/vidom@0.11.1/dist/vidom.min.js"></script>
+<script src="https://unpkg.com/vidom@0.11.2/dist/vidom.min.js"></script>
 ```
